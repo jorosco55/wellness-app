@@ -1,0 +1,49 @@
+// Tabs Page Styles
+
+ion-tab-bar {
+  --background: var(--ion-card-background, #fff);
+  --border: 1px solid #e2e8f0;
+  padding-bottom: env(safe-area-inset-bottom);
+  height: 56px;
+}
+
+ion-tab-button {
+  --color: #94a3b8;
+  --color-selected: var(--ion-color-primary);
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+
+  ion-icon {
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+  }
+
+  ion-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  &.tab-selected {
+    ion-icon {
+      font-size: 1.5rem;
+    }
+
+    ion-label {
+      font-weight: 600;
+    }
+  }
+}
+
+// Responsive - hide labels on very small screens
+@media (max-width: 360px) {
+  ion-tab-button {
+    ion-label {
+      display: none;
+    }
+
+    ion-icon {
+      font-size: 1.5rem;
+    }
+  }
+}

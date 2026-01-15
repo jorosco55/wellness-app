@@ -1,0 +1,155 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Resources</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Wellness Resources</h1>
+    <p class="page-subtitle">Support, tools, and information for your well-being</p>
+  </div>
+
+  <!-- Crisis Support Section -->
+  <ion-card class="crisis-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="warning-outline" color="danger"></ion-icon>
+        Crisis Support
+      </ion-card-title>
+      <ion-card-subtitle>24/7 confidential support lines</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-accordion-group>
+        @for (resource of crisisResources; track resource.id) {
+          <ion-accordion [value]="resource.id">
+            <ion-item slot="header" class="crisis-item">
+              <ion-icon [name]="resource.icon" slot="start" color="danger"></ion-icon>
+              <ion-label>
+                <h3>{{ resource.name }}</h3>
+                <p>{{ resource.available }}</p>
+              </ion-label>
+            </ion-item>
+            <div slot="content" class="crisis-content">
+              <p class="crisis-description">{{ resource.description }}</p>
+              <div class="crisis-actions">
+                @if (resource.phone) {
+                  <ion-button expand="block" color="danger" (click)="onCallCrisisLine(resource)">
+                    <ion-icon name="call-outline" slot="start"></ion-icon>
+                    Call {{ resource.phone }}
+                  </ion-button>
+                }
+                @if (resource.text) {
+                  <ion-button expand="block" fill="outline" color="danger" (click)="onTextCrisisLine(resource)">
+                    <ion-icon name="chatbubble-outline" slot="start"></ion-icon>
+                    Text {{ resource.text }}
+                  </ion-button>
+                }
+              </div>
+            </div>
+          </ion-accordion>
+        }
+      </ion-accordion-group>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Department Support Programs -->
+  <ion-card class="programs-card">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="people-outline" color="primary"></ion-icon>
+        Department Support
+      </ion-card-title>
+      <ion-card-subtitle>Internal resources and programs</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list lines="none" class="programs-list">
+        @for (program of supportPrograms; track program.id) {
+          <ion-item class="program-item" button (click)="onContactProgram(program)">
+            <div class="program-icon-wrapper" slot="start">
+              <ion-icon [name]="program.icon" color="primary"></ion-icon>
+            </div>
+            <ion-label>
+              <h3>{{ program.name }}</h3>
+              <p>{{ program.description }}</p>
+              <p class="program-contact">{{ program.contact }}</p>
+            </ion-label>
+            <ion-icon name="chevron-forward-outline" slot="end" color="medium"></ion-icon>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Featured Resources -->
+  <div class="section-header">
+    <h2>Featured Resources</h2>
+  </div>
+  <div class="featured-scroll">
+    @for (resource of featuredResources; track resource.id) {
+      <ion-card class="featured-card" button (click)="onOpenResource(resource)">
+        <ion-card-content>
+          <div class="featured-icon">
+            <ion-icon [name]="resource.icon"></ion-icon>
+          </div>
+          <ion-chip [color]="getCategoryColor(resource.category)" class="featured-chip">
+            {{ getCategoryLabel(resource.category) }}
+          </ion-chip>
+          <h3 class="featured-title">{{ resource.title }}</h3>
+          <p class="featured-description">{{ resource.description }}</p>
+        </ion-card-content>
+      </ion-card>
+    }
+  </div>
+
+  <!-- Search and Filter -->
+  <div class="section-header">
+    <h2>All Resources</h2>
+  </div>
+
+  <ion-searchbar
+    [value]="searchQuery"
+    (ionInput)="onSearchChange($event)"
+    placeholder="Search resources..."
+    class="resource-search">
+  </ion-searchbar>
+
+  <ion-segment [value]="selectedCategory" (ionChange)="onCategoryChange($event)" class="category-segment">
+    <ion-segment-button value="all">
+      <ion-label>All</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="articles">
+      <ion-label>Articles</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="videos">
+      <ion-label>Videos</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="tools">
+      <ion-label>Tools</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Resource List -->
+  <ion-list lines="none" class="resource-list">
+    @for (resource of filteredResources; track resource.id) {
+      <ion-item class="resource-item" button (click)="onOpenResource(resource)">
+        <div class="resource-icon-wrapper" slot="start">
+          <ion-icon [name]="resource.icon" [color]="getCategoryColor(resource.category)"></ion-icon>
+        </div>
+        <ion-label>
+          <h3>{{ resource.title }}</h3>
+          <p>{{ resource.description }}</p>
+        </ion-label>
+        <ion-chip [color]="getCategoryColor(resource.category)" slot="end" class="resource-chip">
+          {{ getCategoryLabel(resource.category) }}
+        </ion-chip>
+      </ion-item>
+    } @empty {
+      <div class="empty-state">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <p>No resources found</p>
+      </div>
+    }
+  </ion-list>
+</ion-content>

@@ -1,101 +1,139 @@
-# WellnessApp
+# First Responder Wellness App
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+A mobile-first wellness application designed specifically for first responders (firefighters, paramedics, law enforcement) to track their mental health, complete assessments, log critical incidents, and access support resources.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+Built with **Angular 19**, **Ionic 8**, and **Capacitor** for cross-platform deployment (iOS, Android, Web).
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/angular-standalone-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+## Features
 
-## Run tasks
+### Dashboard
+- Personalized welcome with wellness score overview
+- Quick action buttons for common tasks
+- Recent alerts and notifications
+- Upcoming assessments and events
 
-To run the dev server for your app, use:
+### Assessments
+- Multiple assessment types (Weekly Check-in, Annual PAC, Stress Impact)
+- Various question formats (scale, multiple choice, yes/no, checkbox, text)
+- Progress tracking with visual indicators
+- Assessment history with scores
 
-```sh
-npx nx serve wellness-app
+### Resources
+- 24/7 Crisis support hotlines (988, Safe Call Now, COPLINE, Fire/EMS)
+- Department support programs (Peer Support, EAP, Chaplain Services)
+- Searchable resource library (articles, videos, tools, programs)
+- Featured resources carousel
+
+### Incident Log
+- Log critical incidents with date/time
+- Categorize by incident type (fatality, trauma, pediatric, etc.)
+- Personal impact level tracking
+- Request follow-up support option
+- Incident history with status tracking
+
+### Profile
+- User information and badge details
+- Wellness statistics and achievements
+- Notification preferences
+- App settings (dark mode, biometric lock)
+- Privacy and security options
+
+## Tech Stack
+
+- **Frontend**: Angular 19 (Standalone Components)
+- **UI Framework**: Ionic 8
+- **Mobile**: Capacitor
+- **Styling**: SCSS with iOS design language
+- **Icons**: Ionicons
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/jorosco55/wellness-app.git
+cd wellness-app
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run start
 ```
 
-To create a production bundle:
+The app will be available at `http://localhost:4200`
 
-```sh
-npx nx build wellness-app
+### Building for Production
+
+```bash
+npm run build
 ```
 
-To see all available targets to run for a project, run:
+### Mobile Development
 
-```sh
-npx nx show project wellness-app
+```bash
+# Add iOS platform
+npx cap add ios
+
+# Add Android platform
+npx cap add android
+
+# Sync changes to native projects
+npx cap sync
+
+# Open in Xcode
+npx cap open ios
+
+# Open in Android Studio
+npx cap open android
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+## Project Structure
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/angular:app demo
+```
+src/
+├── app/
+│   ├── pages/
+│   │   ├── dashboard/          # Home screen with overview
+│   │   ├── assessment/         # Assessment list
+│   │   ├── assessment-questions/  # Assessment flow
+│   │   ├── resources/          # Support resources
+│   │   ├── incident-log/       # Incident logging
+│   │   └── profile/            # User profile & settings
+│   ├── tabs/                   # Tab navigation layout
+│   ├── app.config.ts           # App configuration
+│   ├── app.routes.ts           # Route definitions
+│   └── app.ts                  # Root component
+├── index.html
+└── styles.scss                 # Global styles
 ```
 
-To generate a new library, use:
+## Screenshots
 
-```sh
-npx nx g @nx/angular:lib mylib
-```
+*Coming soon*
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+## Contributing
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+This project is designed for first responder wellness programs. Contributions are welcome!
 
-## Set up CI!
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-### Step 1
+## License
 
-To connect to Nx Cloud, run the following command:
+This project is licensed under the MIT License.
 
-```sh
-npx nx connect
-```
+## Acknowledgments
 
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/angular-standalone-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- Built with support for first responder mental health initiatives
+- Crisis hotline information provided for educational purposes
+- Designed with input from wellness coordinators and peer support specialists

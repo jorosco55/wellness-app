@@ -1,0 +1,368 @@
+// Profile Page Styles
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  text-align: center;
+
+  .avatar-container {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .user-avatar {
+    width: 100px;
+    height: 100px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+  }
+
+  .score-chip {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    height: 28px;
+    font-weight: 600;
+
+    ion-icon {
+      margin-right: 4px;
+    }
+  }
+
+  .user-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    margin: 0 0 4px 0;
+  }
+
+  .user-role {
+    font-size: 1rem;
+    color: var(--ion-color-primary);
+    font-weight: 500;
+    margin: 0 0 2px 0;
+  }
+
+  .user-department {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+  }
+}
+
+// Stats Card
+.stats-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+
+  ion-card-content {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 4px;
+
+    ion-icon {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ion-color-dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+// Section Header
+.section-header {
+  padding: 0 4px;
+  margin-bottom: 12px;
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin: 0;
+  }
+}
+
+// Achievements Scroll
+.achievements-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 20px;
+  margin: 0 -16px 8px;
+  padding-left: 16px;
+  padding-right: 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.achievement-card {
+  min-width: 140px;
+  max-width: 140px;
+  margin: 0;
+  border-radius: 12px;
+  text-align: center;
+
+  ion-card-content {
+    padding: 16px 12px;
+  }
+
+  .achievement-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(var(--ion-color-warning-rgb), 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+
+    ion-icon {
+      font-size: 1.5rem;
+    }
+  }
+
+  h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: var(--ion-color-dark);
+  }
+
+  p {
+    font-size: 0.7rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.3;
+  }
+}
+
+// Info Card
+.info-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+
+  .info-list {
+    padding: 0;
+
+    ion-item {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --min-height: 60px;
+
+      ion-icon {
+        font-size: 1.25rem;
+        margin-right: 12px;
+      }
+
+      ion-label {
+        p {
+          font-size: 0.75rem;
+          color: #94a3b8;
+          margin-bottom: 2px;
+        }
+
+        h3 {
+          font-size: 0.95rem;
+          font-weight: 500;
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+
+// Settings Card
+.settings-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+
+  .settings-list {
+    padding: 0;
+
+    ion-item {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --min-height: 64px;
+
+      ion-icon {
+        font-size: 1.25rem;
+        margin-right: 12px;
+      }
+
+      ion-label {
+        h3 {
+          font-size: 0.95rem;
+          font-weight: 500;
+          margin-bottom: 2px;
+        }
+
+        p {
+          font-size: 0.8rem;
+          color: #64748b;
+        }
+      }
+    }
+  }
+}
+
+// Menu Card
+.menu-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+
+  .menu-list {
+    padding: 0;
+
+    ion-item {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --min-height: 52px;
+
+      ion-icon {
+        font-size: 1.25rem;
+        margin-right: 12px;
+      }
+
+      ion-label {
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Danger Card
+.danger-card {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--ion-color-danger-rgb), 0.2);
+
+  .menu-list {
+    padding: 0;
+
+    ion-item {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --min-height: 52px;
+
+      ion-icon {
+        font-size: 1.25rem;
+        margin-right: 12px;
+      }
+
+      ion-label {
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Version Info
+.version-info {
+  text-align: center;
+  padding: 16px;
+
+  p {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin: 0;
+  }
+}
+
+// Responsive
+@media (min-width: 768px) {
+  .profile-header {
+    .avatar-placeholder,
+    .user-avatar {
+      width: 120px;
+      height: 120px;
+    }
+
+    .avatar-placeholder span {
+      font-size: 3rem;
+    }
+
+    .user-name {
+      font-size: 1.75rem;
+    }
+  }
+
+  .stats-card {
+    .stat-item {
+      .stat-value {
+        font-size: 1.5rem;
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  .achievements-scroll {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin: 0 0 8px 0;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .achievement-card {
+    min-width: calc(25% - 9px);
+    max-width: calc(25% - 9px);
+  }
+}

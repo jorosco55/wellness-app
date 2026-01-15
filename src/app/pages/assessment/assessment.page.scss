@@ -1,0 +1,323 @@
+// Assessment Page Styles
+
+.page-header {
+  margin-bottom: 20px;
+  padding: 0 4px;
+
+  .page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    margin: 0 0 4px 0;
+  }
+
+  .page-subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin: 0 0 12px 0;
+  }
+
+  .overdue-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(var(--ion-color-danger-rgb), 0.1);
+    color: var(--ion-color-danger);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    ion-icon {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+ion-segment {
+  margin-bottom: 16px;
+}
+
+// Assessment Cards
+.assessments-section {
+  .assessment-card {
+    margin-bottom: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+    &.overdue {
+      border-left: 4px solid var(--ion-color-danger);
+    }
+
+    ion-card-header {
+      padding-bottom: 8px;
+    }
+
+    .card-header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+
+      .header-left {
+        flex: 1;
+      }
+
+      .category-chip {
+        font-size: 0.7rem;
+        height: 22px;
+        margin: 0 0 8px 0;
+        text-transform: capitalize;
+      }
+
+      .status-chip {
+        font-size: 0.75rem;
+        height: 26px;
+        flex-shrink: 0;
+
+        ion-icon {
+          margin-right: 4px;
+        }
+      }
+    }
+
+    ion-card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    ion-card-subtitle {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  }
+}
+
+.assessment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #64748b;
+
+    ion-icon {
+      font-size: 1rem;
+    }
+
+    &.overdue-text {
+      color: var(--ion-color-danger);
+      font-weight: 500;
+    }
+
+    &.completed-text {
+      color: var(--ion-color-success);
+    }
+  }
+}
+
+.assessment-actions {
+  ion-button {
+    margin: 0;
+    --border-radius: 8px;
+    font-weight: 500;
+  }
+}
+
+// History Section
+.history-section {
+  .history-list {
+    background: transparent;
+    padding: 0;
+  }
+
+  .history-item {
+    --background: var(--ion-card-background, #fff);
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --inner-padding-end: 8px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+    .history-icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(var(--ion-color-primary-rgb), 0.1);
+
+      ion-icon {
+        font-size: 1.25rem;
+      }
+    }
+
+    ion-label {
+      h2 {
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .history-date {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.8rem;
+        color: #64748b;
+
+        ion-icon {
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .history-score {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+
+      .score-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+
+        &.score-success {
+          color: var(--ion-color-success);
+        }
+
+        &.score-warning {
+          color: var(--ion-color-warning);
+        }
+
+        &.score-danger {
+          color: var(--ion-color-danger);
+        }
+      }
+
+      .score-max {
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+    }
+  }
+}
+
+// Empty State
+.empty-state-card {
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px;
+    text-align: center;
+
+    ion-icon {
+      font-size: 3rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      margin: 0 0 8px 0;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0;
+    }
+  }
+}
+
+// Summary Card
+.summary-card {
+  margin-top: 16px;
+  border-radius: 12px;
+
+  ion-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+
+    ion-icon {
+      color: var(--ion-color-primary);
+    }
+  }
+
+  .summary-stats {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    padding-top: 8px;
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--ion-color-dark);
+
+        &.success {
+          color: var(--ion-color-success);
+        }
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: #64748b;
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (min-width: 768px) {
+  .page-header {
+    .page-title {
+      font-size: 2rem;
+    }
+  }
+
+  .assessments-section {
+    .assessment-card {
+      ion-card-title {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .assessment-meta {
+    gap: 24px;
+  }
+
+  .summary-card {
+    .summary-stats {
+      .stat-item {
+        .stat-value {
+          font-size: 2rem;
+        }
+
+        .stat-label {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}

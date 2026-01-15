@@ -1,0 +1,253 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Incident Log</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Critical Incident Log</h1>
+    <p class="page-subtitle">Document exposures for wellness tracking</p>
+    @if (pendingFollowUps > 0) {
+      <div class="follow-up-banner">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        <span>{{ pendingFollowUps }} follow-up{{ pendingFollowUps > 1 ? 's' : '' }} scheduled</span>
+      </div>
+    }
+  </div>
+
+  <!-- Segment Tabs -->
+  <ion-segment [value]="selectedSegment" (ionChange)="onSegmentChange($event)">
+    <ion-segment-button value="new">
+      <ion-label>Log Incident</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="history">
+      <ion-label>History</ion-label>
+      @if (incidentHistory.length > 0) {
+        <ion-badge color="medium">{{ incidentHistory.length }}</ion-badge>
+      }
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- New Incident Form -->
+  @if (selectedSegment === 'new') {
+    <div class="form-section">
+      <!-- Confidentiality Notice -->
+      <ion-card class="notice-card">
+        <ion-card-content>
+          <div class="notice-content">
+            <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+            <p>Your incident logs are confidential and used only for wellness tracking and support.</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Date & Time -->
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title>When did this occur?</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="datetime-row">
+            <ion-item lines="none" class="datetime-item" button (click)="isDatePickerOpen = true">
+              <ion-icon name="calendar-outline" slot="start"></ion-icon>
+              <ion-label>
+                <p>Date</p>
+                <h3>{{ formatDate(form.date) }}</h3>
+              </ion-label>
+            </ion-item>
+            <ion-item lines="none" class="datetime-item" button (click)="isTimePickerOpen = true">
+              <ion-icon name="time-outline" slot="start"></ion-icon>
+              <ion-label>
+                <p>Time</p>
+                <h3>{{ formatTime(form.time) }}</h3>
+              </ion-label>
+            </ion-item>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Incident Type -->
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title>Type of Incident</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-select
+            [(ngModel)]="form.type"
+            placeholder="Select incident type"
+            interface="action-sheet"
+            class="type-select">
+            @for (type of incidentTypes; track type.value) {
+              <ion-select-option [value]="type.value">{{ type.label }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Severity Level -->
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title>Personal Impact Level</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="severity-options">
+            @for (level of severityLevels; track level.value) {
+              <div
+                class="severity-option"
+                [class.selected]="form.severity === level.value"
+                [class]="'severity-' + level.value"
+                (click)="form.severity = level.value">
+                <span class="severity-label">{{ level.label }}</span>
+                <span class="severity-description">{{ level.description }}</span>
+              </div>
+            }
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Description -->
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title>Brief Description</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-textarea
+            [(ngModel)]="form.description"
+            placeholder="Describe the incident (details remain confidential)..."
+            [rows]="3"
+            [autoGrow]="true"
+            fill="outline"
+            class="description-input">
+          </ion-textarea>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Current Feeling -->
+      <ion-card class="form-card">
+        <ion-card-header>
+          <ion-card-title>How are you feeling now?</ion-card-title>
+          <ion-note>Optional</ion-note>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-textarea
+            [(ngModel)]="form.currentFeeling"
+            placeholder="Share how you're processing this..."
+            [rows]="2"
+            [autoGrow]="true"
+            fill="outline"
+            class="feeling-input">
+          </ion-textarea>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Follow-up Request -->
+      <ion-card class="form-card">
+        <ion-card-content>
+          <ion-item lines="none" class="toggle-item">
+            <ion-label>
+              <h3>Request Follow-up Support</h3>
+              <p>A peer supporter or wellness coordinator will reach out</p>
+            </ion-label>
+            <ion-toggle [(ngModel)]="form.requestFollowUp" slot="end"></ion-toggle>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Submit Button -->
+      <ion-button
+        expand="block"
+        [disabled]="!isFormValid"
+        (click)="onSubmit()"
+        class="submit-button">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Log Incident
+      </ion-button>
+    </div>
+  }
+
+  <!-- Incident History -->
+  @if (selectedSegment === 'history') {
+    <div class="history-section">
+      @if (incidentHistory.length === 0) {
+        <ion-card class="empty-card">
+          <ion-card-content>
+            <div class="empty-state">
+              <ion-icon name="document-text-outline"></ion-icon>
+              <h3>No Incidents Logged</h3>
+              <p>Your incident history will appear here</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @else {
+        <ion-list lines="none" class="history-list">
+          @for (incident of incidentHistory; track incident.id) {
+            <ion-item class="history-item" button (click)="onViewIncident(incident)">
+              <div class="incident-date" slot="start">
+                <span class="date-day">{{ formatHistoryDate(incident.date).split(' ')[1] }}</span>
+                <span class="date-month">{{ formatHistoryDate(incident.date).split(' ')[0] }}</span>
+              </div>
+              <ion-label>
+                <h3>{{ getTypeLabel(incident.type) }}</h3>
+                <p class="incident-description">{{ incident.description }}</p>
+                <div class="incident-meta">
+                  <ion-chip [color]="getSeverityColor(incident.severity)" class="severity-chip">
+                    {{ incident.severity }}
+                  </ion-chip>
+                  <ion-chip [color]="getStatusColor(incident.status)" class="status-chip">
+                    {{ getStatusLabel(incident.status) }}
+                  </ion-chip>
+                </div>
+              </ion-label>
+              <ion-icon name="chevron-forward-outline" slot="end" color="medium"></ion-icon>
+            </ion-item>
+          }
+        </ion-list>
+      }
+    </div>
+  }
+
+  <!-- Date Picker Modal -->
+  <ion-modal [isOpen]="isDatePickerOpen" (didDismiss)="isDatePickerOpen = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Select Date</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isDatePickerOpen = false">Done</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-datetime
+          presentation="date"
+          [value]="form.date"
+          (ionChange)="onDateChange($event)"
+          [max]="form.date">
+        </ion-datetime>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Time Picker Modal -->
+  <ion-modal [isOpen]="isTimePickerOpen" (didDismiss)="isTimePickerOpen = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Select Time</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isTimePickerOpen = false">Done</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-datetime
+          presentation="time"
+          [value]="form.time"
+          (ionChange)="onTimeChange($event)">
+        </ion-datetime>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

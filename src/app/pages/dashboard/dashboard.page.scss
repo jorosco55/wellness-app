@@ -1,0 +1,202 @@
+// Dashboard Page Styles
+
+.welcome-section {
+  margin-bottom: 16px;
+  padding: 0 4px;
+
+  .welcome-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    margin: 0 0 4px 0;
+  }
+
+  .welcome-subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin: 0;
+  }
+}
+
+// Score Card Styling
+.score-card {
+  .score-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .wellness-score {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+
+    &.score-success {
+      color: var(--ion-color-success);
+    }
+
+    &.score-warning {
+      color: var(--ion-color-warning);
+    }
+
+    &.score-danger {
+      color: var(--ion-color-danger);
+    }
+  }
+
+  .score-max {
+    font-size: 1.25rem;
+    color: #94a3b8;
+    margin-left: 4px;
+  }
+
+  ion-progress-bar {
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .view-more-btn {
+    --padding-start: 0;
+    --padding-end: 0;
+    margin-top: 8px;
+    font-size: 0.875rem;
+  }
+}
+
+// Alerts Card Styling
+.alerts-card {
+  .alerts-list {
+    padding: 0;
+    background: transparent;
+  }
+
+  .alert-item {
+    --padding-start: 0;
+    --padding-end: 0;
+    --inner-padding-end: 0;
+    --background: transparent;
+    --min-height: 40px;
+
+    ion-icon {
+      font-size: 1.25rem;
+      margin-right: 12px;
+    }
+
+    ion-label {
+      font-size: 0.9rem;
+    }
+  }
+
+  .no-alerts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 0;
+
+    ion-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #64748b;
+      margin: 0;
+    }
+  }
+}
+
+// Quick Actions Card Styling
+.quick-actions-card {
+  .action-btn {
+    --border-radius: 12px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    height: auto;
+    margin: 4px 0;
+
+    .action-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+
+      ion-icon {
+        font-size: 1.75rem;
+      }
+
+      span {
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-transform: none;
+      }
+    }
+  }
+}
+
+// Upcoming Card Styling
+.upcoming-card {
+  .upcoming-list {
+    padding: 0;
+    background: transparent;
+  }
+
+  .upcoming-item {
+    --padding-start: 0;
+    --background: transparent;
+
+    ion-icon {
+      font-size: 1.25rem;
+      margin-right: 12px;
+    }
+
+    ion-label {
+      h3 {
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+
+      p {
+        font-size: 0.8rem;
+        color: #64748b;
+      }
+    }
+
+    ion-chip {
+      font-size: 0.7rem;
+      height: 24px;
+      text-transform: capitalize;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (min-width: 768px) {
+  .welcome-section {
+    .welcome-title {
+      font-size: 2rem;
+    }
+  }
+
+  .score-card {
+    .wellness-score {
+      font-size: 3.5rem;
+    }
+  }
+
+  .quick-actions-card {
+    .action-btn {
+      .action-content {
+        ion-icon {
+          font-size: 2rem;
+        }
+
+        span {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}

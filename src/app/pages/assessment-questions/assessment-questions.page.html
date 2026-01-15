@@ -1,0 +1,164 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="onClose()" fill="clear">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ currentAssessment?.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+@if (!isCompleted) {
+  <!-- Question Flow -->
+  <ion-content class="ion-padding">
+    <!-- Progress Section -->
+    <div class="progress-section">
+      <div class="progress-text">{{ progressText }}</div>
+      <ion-progress-bar [value]="progress" color="primary"></ion-progress-bar>
+    </div>
+
+    <!-- Question Card -->
+    @if (currentQuestion) {
+      <ion-card class="question-card">
+        <ion-card-content>
+          <h2 class="question-text">{{ currentQuestion.text }}</h2>
+
+          <!-- Scale Question -->
+          @if (currentQuestion.type === 'scale') {
+            <div class="scale-container">
+              <ion-range
+                [min]="currentQuestion.scaleMin"
+                [max]="currentQuestion.scaleMax"
+                [pin]="true"
+                [ticks]="true"
+                [snaps]="true"
+                [value]="getCurrentAnswer() || currentQuestion.scaleMin"
+                (ionChange)="onScaleChange($event)">
+              </ion-range>
+              <div class="scale-labels">
+                <span class="scale-label-min">{{ currentQuestion.scaleMinLabel }}</span>
+                <span class="scale-label-max">{{ currentQuestion.scaleMaxLabel }}</span>
+              </div>
+            </div>
+          }
+
+          <!-- Multiple Choice Question -->
+          @if (currentQuestion.type === 'multiple_choice') {
+            <ion-radio-group [value]="getCurrentAnswer()" (ionChange)="onRadioChange($event)">
+              @for (option of currentQuestion.options; track option) {
+                <ion-item lines="none" class="option-item">
+                  <ion-radio [value]="option" labelPlacement="end" justify="start">
+                    {{ option }}
+                  </ion-radio>
+                </ion-item>
+              }
+            </ion-radio-group>
+          }
+
+          <!-- Yes/No Question -->
+          @if (currentQuestion.type === 'yes_no') {
+            <ion-radio-group [value]="getCurrentAnswer()" (ionChange)="onRadioChange($event)">
+              <div class="yes-no-container">
+                <ion-item lines="none" class="option-item yes-no-item">
+                  <ion-radio value="yes" labelPlacement="end" justify="start">
+                    Yes
+                  </ion-radio>
+                </ion-item>
+                <ion-item lines="none" class="option-item yes-no-item">
+                  <ion-radio value="no" labelPlacement="end" justify="start">
+                    No
+                  </ion-radio>
+                </ion-item>
+              </div>
+            </ion-radio-group>
+          }
+
+          <!-- Checkbox Question -->
+          @if (currentQuestion.type === 'checkbox') {
+            <div class="checkbox-container">
+              @for (option of currentQuestion.options; track option) {
+                <ion-item lines="none" class="option-item">
+                  <ion-checkbox
+                    [checked]="isCheckboxChecked(option)"
+                    (ionChange)="onCheckboxChange(option, $event)"
+                    labelPlacement="end"
+                    justify="start">
+                    {{ option }}
+                  </ion-checkbox>
+                </ion-item>
+              }
+            </div>
+          }
+
+          <!-- Text Question -->
+          @if (currentQuestion.type === 'text') {
+            <div class="text-container">
+              <ion-textarea
+                [value]="getCurrentAnswer() || ''"
+                (ionChange)="onTextChange($event)"
+                placeholder="Type your response here..."
+                [rows]="4"
+                [autoGrow]="true"
+                fill="outline">
+              </ion-textarea>
+            </div>
+          }
+
+          <!-- Optional indicator -->
+          @if (!currentQuestion.required) {
+            <p class="optional-text">This question is optional</p>
+          }
+        </ion-card-content>
+      </ion-card>
+    }
+  </ion-content>
+
+  <!-- Navigation Footer -->
+  <ion-footer class="ion-no-border">
+    <ion-toolbar class="footer-toolbar">
+      <div class="nav-buttons">
+        <ion-button
+          fill="outline"
+          [disabled]="!canGoBack"
+          (click)="onPrevious()">
+          <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+          Previous
+        </ion-button>
+        <ion-button
+          [disabled]="!canGoForward"
+          (click)="onNext()">
+          @if (isLastQuestion) {
+            Submit
+            <ion-icon name="checkmark-circle-outline" slot="end"></ion-icon>
+          } @else {
+            Next
+            <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+          }
+        </ion-button>
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+} @else {
+  <!-- Completion Screen -->
+  <ion-content class="ion-padding">
+    <div class="completion-container">
+      <div class="completion-icon">
+        <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+      </div>
+      <h1 class="completion-title">Assessment Complete</h1>
+      <p class="completion-message">
+        Thank you for completing the {{ currentAssessment?.title }}.
+        Your responses have been recorded.
+      </p>
+      <div class="completion-actions">
+        <ion-button expand="block" (click)="onViewResults()">
+          View All Assessments
+        </ion-button>
+        <ion-button expand="block" fill="outline" (click)="onReturnToDashboard()">
+          Return to Dashboard
+        </ion-button>
+      </div>
+    </div>
+  </ion-content>
+}

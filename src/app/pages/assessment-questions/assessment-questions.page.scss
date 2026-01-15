@@ -1,0 +1,240 @@
+// Assessment Questions Page Styles
+
+.progress-section {
+  margin-bottom: 24px;
+
+  .progress-text {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  ion-progress-bar {
+    height: 6px;
+    border-radius: 3px;
+  }
+}
+
+.question-card {
+  margin: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  ion-card-content {
+    padding: 24px 20px;
+  }
+}
+
+.question-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ion-color-dark);
+  margin: 0 0 24px 0;
+  line-height: 1.4;
+}
+
+// Scale Question Styles
+.scale-container {
+  padding: 16px 0;
+
+  ion-range {
+    --bar-height: 6px;
+    --bar-border-radius: 3px;
+    --knob-size: 28px;
+    padding: 0 10px;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 0 10px;
+
+    span {
+      font-size: 0.8rem;
+      color: #64748b;
+      max-width: 100px;
+    }
+
+    .scale-label-min {
+      text-align: left;
+    }
+
+    .scale-label-max {
+      text-align: right;
+    }
+  }
+}
+
+// Option Item Styles (Radio & Checkbox)
+.option-item {
+  --background: #f8fafc;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 52px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+
+  &:hover {
+    --background: #f1f5f9;
+  }
+
+  ion-radio,
+  ion-checkbox {
+    --size: 22px;
+    margin-right: 12px;
+  }
+
+  ion-radio::part(container),
+  ion-checkbox::part(container) {
+    border-radius: 50%;
+  }
+}
+
+// Yes/No Question Styles
+.yes-no-container {
+  display: flex;
+  gap: 16px;
+
+  .yes-no-item {
+    flex: 1;
+    justify-content: center;
+    text-align: center;
+
+    ion-radio {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// Checkbox Container
+.checkbox-container {
+  .option-item {
+    ion-checkbox {
+      --border-radius: 4px;
+    }
+  }
+}
+
+// Text Question Styles
+.text-container {
+  ion-textarea {
+    --background: #f8fafc;
+    --border-radius: 10px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    font-size: 1rem;
+  }
+}
+
+.optional-text {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-style: italic;
+  margin-top: 16px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+// Footer Navigation
+.footer-toolbar {
+  --background: transparent;
+  --border-width: 0;
+  padding: 8px 16px 16px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+
+  ion-button {
+    flex: 1;
+    --border-radius: 10px;
+    height: 48px;
+    font-weight: 500;
+  }
+}
+
+// Completion Screen Styles
+.completion-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  text-align: center;
+  padding: 24px;
+}
+
+.completion-icon {
+  margin-bottom: 24px;
+
+  ion-icon {
+    font-size: 80px;
+  }
+}
+
+.completion-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ion-color-dark);
+  margin: 0 0 12px 0;
+}
+
+.completion-message {
+  font-size: 1rem;
+  color: #64748b;
+  margin: 0 0 32px 0;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+.completion-actions {
+  width: 100%;
+  max-width: 300px;
+
+  ion-button {
+    --border-radius: 10px;
+    margin-bottom: 12px;
+    height: 48px;
+    font-weight: 500;
+  }
+}
+
+// Responsive adjustments
+@media (min-width: 768px) {
+  .question-card {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .question-text {
+    font-size: 1.4rem;
+  }
+
+  .yes-no-container {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .nav-buttons {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .completion-icon {
+    ion-icon {
+      font-size: 100px;
+    }
+  }
+
+  .completion-title {
+    font-size: 2rem;
+  }
+}

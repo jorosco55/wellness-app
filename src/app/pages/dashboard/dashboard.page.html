@@ -1,0 +1,161 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Wellness</ion-title>
+    <ion-button fill="clear" slot="end" (click)="onViewProfile()">
+      <ion-icon name="person-circle-outline" size="large"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <h1 class="welcome-title">Welcome back, {{ userName }}</h1>
+    <p class="welcome-subtitle">Here's your wellness overview</p>
+  </div>
+
+  <!-- Top Cards Row -->
+  <ion-grid class="ion-no-padding">
+    <ion-row>
+      <!-- Wellness Score Card -->
+      <ion-col size="12" size-md="6">
+        <ion-card class="wellness-card score-card">
+          <ion-card-header>
+            <ion-card-title class="section-header">Wellness Score</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="score-display">
+              <span class="wellness-score" [class]="'score-' + getScoreColor()">
+                {{ wellnessScore }}
+              </span>
+              <span class="score-max">/{{ wellnessMaxScore }}</span>
+            </div>
+            <ion-progress-bar
+              [value]="getScoreProgress()"
+              [color]="getScoreColor()">
+            </ion-progress-bar>
+            <ion-button fill="clear" size="small" class="view-more-btn">
+              View Details
+              <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <!-- Recent Alerts Card -->
+      <ion-col size="12" size-md="6">
+        <ion-card class="wellness-card alerts-card">
+          <ion-card-header>
+            <ion-card-title class="section-header">Recent Alerts</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            @if (alerts.length === 0) {
+              <div class="no-alerts">
+                <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+                <p>All caught up!</p>
+              </div>
+            } @else {
+              <ion-list lines="none" class="alerts-list">
+                @for (alert of alerts; track alert.id) {
+                  <ion-item class="alert-item">
+                    <ion-icon
+                      [name]="alert.icon"
+                      [color]="getAlertColor(alert.type)"
+                      slot="start">
+                    </ion-icon>
+                    <ion-label>{{ alert.message }}</ion-label>
+                  </ion-item>
+                }
+              </ion-list>
+            }
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Quick Actions Section -->
+  <ion-card class="wellness-card quick-actions-card">
+    <ion-card-header>
+      <ion-card-title class="section-header">Quick Actions</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid class="ion-no-padding">
+        <ion-row>
+          <ion-col size="6" size-md="3">
+            <ion-button
+              expand="block"
+              fill="outline"
+              class="action-btn"
+              (click)="onQuickAction('check-in')">
+              <div class="action-content">
+                <ion-icon name="heart-outline"></ion-icon>
+                <span>Self Check-in</span>
+              </div>
+            </ion-button>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <ion-button
+              expand="block"
+              fill="outline"
+              class="action-btn"
+              (click)="onQuickAction('incident')">
+              <div class="action-content">
+                <ion-icon name="document-text-outline"></ion-icon>
+                <span>Log Incident</span>
+              </div>
+            </ion-button>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <ion-button
+              expand="block"
+              fill="outline"
+              class="action-btn"
+              (click)="onQuickAction('resources')">
+              <div class="action-content">
+                <ion-icon name="chatbubble-outline"></ion-icon>
+                <span>Resources</span>
+              </div>
+            </ion-button>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <ion-button
+              expand="block"
+              fill="outline"
+              class="action-btn"
+              (click)="onQuickAction('peer-support')">
+              <div class="action-content">
+                <ion-icon name="people-outline"></ion-icon>
+                <span>Peer Support</span>
+              </div>
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Upcoming Section -->
+  <ion-card class="wellness-card upcoming-card">
+    <ion-card-header>
+      <ion-card-title class="section-header">Upcoming</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list lines="full" class="upcoming-list">
+        @for (item of upcomingItems; track item.id) {
+          <ion-item class="upcoming-item" button detail (click)="onUpcomingItemClick(item)">
+            <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.date }}</p>
+            </ion-label>
+            <ion-chip [color]="item.type === 'assessment' ? 'primary' : item.type === 'training' ? 'secondary' : 'tertiary'" slot="end">
+              {{ item.type }}
+            </ion-chip>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

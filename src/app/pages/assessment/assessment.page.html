@@ -1,0 +1,164 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Assessments</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Header Section -->
+  <div class="page-header">
+    <h1 class="page-title">Your Assessments</h1>
+    <p class="page-subtitle">Track your wellness and complete required evaluations</p>
+    @if (overdueCount > 0) {
+      <div class="overdue-banner">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <span>{{ overdueCount }} assessment{{ overdueCount > 1 ? 's' : '' }} overdue</span>
+      </div>
+    }
+  </div>
+
+  <!-- Segment Tabs -->
+  <ion-segment [value]="selectedSegment" (ionChange)="onSegmentChange($event)">
+    <ion-segment-button value="available">
+      <ion-label>Available</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="history">
+      <ion-label>History</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Available Assessments Tab -->
+  @if (selectedSegment === 'available') {
+    <div class="assessments-section">
+      @for (assessment of assessments; track assessment.id) {
+        <ion-card class="assessment-card" [class.overdue]="assessment.status === 'overdue'">
+          <ion-card-header>
+            <div class="card-header-content">
+              <div class="header-left">
+                <ion-chip [color]="getCategoryColor(assessment.category)" class="category-chip">
+                  {{ assessment.category }}
+                </ion-chip>
+                <ion-card-title>{{ assessment.title }}</ion-card-title>
+                <ion-card-subtitle>{{ assessment.description }}</ion-card-subtitle>
+              </div>
+              <ion-chip [color]="getStatusColor(assessment.status)" class="status-chip">
+                <ion-icon [name]="getStatusIcon(assessment.status)"></ion-icon>
+                {{ getStatusLabel(assessment.status) }}
+              </ion-chip>
+            </div>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="assessment-meta">
+              <div class="meta-item">
+                <ion-icon name="time-outline"></ion-icon>
+                <span>{{ assessment.duration }}</span>
+              </div>
+              <div class="meta-item">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>{{ assessment.frequency }}</span>
+              </div>
+              @if (assessment.dueDate && assessment.status !== 'completed') {
+                <div class="meta-item" [class.overdue-text]="assessment.status === 'overdue'">
+                  <ion-icon name="alert-circle-outline"></ion-icon>
+                  <span>Due: {{ assessment.dueDate }}</span>
+                </div>
+              }
+              @if (assessment.lastCompleted) {
+                <div class="meta-item completed-text">
+                  <ion-icon name="checkmark-circle-outline"></ion-icon>
+                  <span>Completed: {{ assessment.lastCompleted }}</span>
+                </div>
+              }
+            </div>
+            <div class="assessment-actions">
+              @if (assessment.status === 'in_progress') {
+                <ion-button expand="block" (click)="onContinueAssessment(assessment)">
+                  Continue Assessment
+                  <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+                </ion-button>
+              } @else if (assessment.status !== 'completed') {
+                <ion-button expand="block" [color]="assessment.status === 'overdue' ? 'danger' : 'primary'" (click)="onStartAssessment(assessment)">
+                  Start Assessment
+                  <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+                </ion-button>
+              } @else {
+                <ion-button expand="block" fill="outline" (click)="onStartAssessment(assessment)">
+                  Retake Assessment
+                  <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+                </ion-button>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
+
+  <!-- History Tab -->
+  @if (selectedSegment === 'history') {
+    <div class="history-section">
+      @if (assessmentHistory.length === 0) {
+        <ion-card class="empty-state-card">
+          <ion-card-content>
+            <div class="empty-state">
+              <ion-icon name="document-text-outline"></ion-icon>
+              <h3>No Assessment History</h3>
+              <p>Complete your first assessment to see results here</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @else {
+        <ion-list class="history-list">
+          @for (history of assessmentHistory; track history.id) {
+            <ion-item class="history-item" (click)="onViewResult(history)" button detail>
+              <div class="history-icon-wrapper" slot="start">
+                <ion-icon name="clipboard-outline" [color]="getHistoryStatusColor(history.status)"></ion-icon>
+              </div>
+              <ion-label>
+                <h2>{{ history.title }}</h2>
+                <p class="history-date">
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  {{ history.completedDate }}
+                </p>
+              </ion-label>
+              <div class="history-score" slot="end">
+                @if (history.score !== undefined) {
+                  <span class="score-value" [class]="'score-' + getHistoryStatusColor(history.status)">
+                    {{ history.score }}
+                  </span>
+                  <span class="score-max">/{{ history.maxScore }}</span>
+                }
+              </div>
+            </ion-item>
+          }
+        </ion-list>
+
+        <!-- Summary Card -->
+        <ion-card class="summary-card">
+          <ion-card-header>
+            <ion-card-title>
+              <ion-icon name="trending-up-outline"></ion-icon>
+              Assessment Summary
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="summary-stats">
+              <div class="stat-item">
+                <span class="stat-value">{{ assessmentHistory.length }}</span>
+                <span class="stat-label">Total Completed</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">82%</span>
+                <span class="stat-label">Average Score</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value success">4</span>
+                <span class="stat-label">Passed</span>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+  }
+</ion-content>
