@@ -10,6 +10,10 @@
 </ion-header>
 
 <ion-content class="ion-padding">
+  <!-- Skeleton Loading State -->
+  @if (isLoading) {
+    <app-skeleton type="profile"></app-skeleton>
+  } @else {
   <!-- Profile Header -->
   <div class="profile-header">
     <div class="avatar-container">
@@ -115,17 +119,16 @@
     </ion-list>
   </ion-card>
 
-  <!-- Notifications Settings -->
+  <!-- Quick Settings - Most Used (Always Visible) -->
   <div class="section-header">
-    <h2>Notifications</h2>
+    <h2>Quick Settings</h2>
   </div>
-  <ion-card class="settings-card">
+  <ion-card class="settings-card quick-settings-card">
     <ion-list lines="full" class="settings-list">
       <ion-item>
-        <ion-icon name="notifications-outline" slot="start" color="medium"></ion-icon>
+        <ion-icon name="notifications-outline" slot="start" color="primary"></ion-icon>
         <ion-label>
           <h3>Push Notifications</h3>
-          <p>Receive alerts on your device</p>
         </ion-label>
         <ion-toggle
           [checked]="settings.pushNotifications"
@@ -134,22 +137,9 @@
         </ion-toggle>
       </ion-item>
       <ion-item>
-        <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
-        <ion-label>
-          <h3>Email Notifications</h3>
-          <p>Receive updates via email</p>
-        </ion-label>
-        <ion-toggle
-          [checked]="settings.emailNotifications"
-          (ionChange)="onSettingChange('emailNotifications', $event)"
-          slot="end">
-        </ion-toggle>
-      </ion-item>
-      <ion-item lines="none">
-        <ion-icon name="calendar-outline" slot="start" color="medium"></ion-icon>
+        <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
         <ion-label>
           <h3>Check-in Reminders</h3>
-          <p>Weekly wellness check-in reminders</p>
         </ion-label>
         <ion-toggle
           [checked]="settings.reminderNotifications"
@@ -157,20 +147,10 @@
           slot="end">
         </ion-toggle>
       </ion-item>
-    </ion-list>
-  </ion-card>
-
-  <!-- App Settings -->
-  <div class="section-header">
-    <h2>App Settings</h2>
-  </div>
-  <ion-card class="settings-card">
-    <ion-list lines="full" class="settings-list">
-      <ion-item>
-        <ion-icon name="moon-outline" slot="start" color="medium"></ion-icon>
+      <ion-item lines="none">
+        <ion-icon name="moon-outline" slot="start" color="primary"></ion-icon>
         <ion-label>
           <h3>Dark Mode</h3>
-          <p>Use dark theme</p>
         </ion-label>
         <ion-toggle
           [checked]="settings.darkMode"
@@ -178,61 +158,116 @@
           slot="end">
         </ion-toggle>
       </ion-item>
-      <ion-item lines="none">
-        <ion-icon name="finger-print-outline" slot="start" color="medium"></ion-icon>
-        <ion-label>
-          <h3>Biometric Lock</h3>
-          <p>Require Face ID or fingerprint</p>
-        </ion-label>
-        <ion-toggle
-          [checked]="settings.biometricLock"
-          (ionChange)="onSettingChange('biometricLock', $event)"
-          slot="end">
-        </ion-toggle>
-      </ion-item>
     </ion-list>
   </ion-card>
 
-  <!-- Security & Privacy -->
+  <!-- Advanced Settings - Progressive Disclosure -->
   <div class="section-header">
-    <h2>Security & Privacy</h2>
+    <h2>More Options</h2>
   </div>
-  <ion-card class="menu-card">
-    <ion-list lines="full" class="menu-list">
-      <ion-item button detail (click)="onChangePassword()">
-        <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
-        <ion-label>Change Password</ion-label>
-      </ion-item>
-      <ion-item button detail (click)="onPrivacySettings()">
-        <ion-icon name="shield-checkmark-outline" slot="start" color="medium"></ion-icon>
-        <ion-label>Privacy Settings</ion-label>
-      </ion-item>
-      <ion-item button detail lines="none" (click)="onExportData()">
-        <ion-icon name="cloud-download-outline" slot="start" color="medium"></ion-icon>
-        <ion-label>Export My Data</ion-label>
-      </ion-item>
-    </ion-list>
+  <ion-card class="advanced-settings-card">
+    <ion-accordion-group>
+      <!-- Notification Preferences -->
+      <ion-accordion value="notifications">
+        <ion-item slot="header" class="accordion-header">
+          <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            <h3>Notification Preferences</h3>
+            <p>Email and additional alerts</p>
+          </ion-label>
+        </ion-item>
+        <div slot="content" class="accordion-content">
+          <ion-list lines="full" class="settings-list">
+            <ion-item>
+              <ion-label>
+                <h3>Email Notifications</h3>
+                <p>Receive updates via email</p>
+              </ion-label>
+              <ion-toggle
+                [checked]="settings.emailNotifications"
+                (ionChange)="onSettingChange('emailNotifications', $event)"
+                slot="end">
+              </ion-toggle>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <!-- Security Settings -->
+      <ion-accordion value="security">
+        <ion-item slot="header" class="accordion-header">
+          <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            <h3>Security</h3>
+            <p>Password, biometrics, and privacy</p>
+          </ion-label>
+        </ion-item>
+        <div slot="content" class="accordion-content">
+          <ion-list lines="full" class="settings-list">
+            <ion-item>
+              <ion-label>
+                <h3>Biometric Lock</h3>
+                <p>Require Face ID or fingerprint</p>
+              </ion-label>
+              <ion-toggle
+                [checked]="settings.biometricLock"
+                (ionChange)="onSettingChange('biometricLock', $event)"
+                slot="end">
+              </ion-toggle>
+            </ion-item>
+            <ion-item button detail (click)="onChangePassword()">
+              <ion-label>Change Password</ion-label>
+            </ion-item>
+            <ion-item button detail lines="none" (click)="onPrivacySettings()">
+              <ion-label>Privacy Settings</ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <!-- Data & Storage -->
+      <ion-accordion value="data">
+        <ion-item slot="header" class="accordion-header">
+          <ion-icon name="cloud-download-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            <h3>Data & Storage</h3>
+            <p>Export and manage your data</p>
+          </ion-label>
+        </ion-item>
+        <div slot="content" class="accordion-content">
+          <ion-list lines="none" class="menu-list">
+            <ion-item button detail (click)="onExportData()">
+              <ion-label>Export My Data</ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+
+      <!-- Help & Support -->
+      <ion-accordion value="support">
+        <ion-item slot="header" class="accordion-header">
+          <ion-icon name="help-circle-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            <h3>Help & Support</h3>
+            <p>Get help and view terms</p>
+          </ion-label>
+        </ion-item>
+        <div slot="content" class="accordion-content">
+          <ion-list lines="full" class="menu-list">
+            <ion-item button detail (click)="onHelpSupport()">
+              <ion-label>Help Center</ion-label>
+            </ion-item>
+            <ion-item button detail lines="none" (click)="onTermsOfService()">
+              <ion-label>Terms of Service</ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
   </ion-card>
 
-  <!-- Support -->
-  <div class="section-header">
-    <h2>Support</h2>
-  </div>
-  <ion-card class="menu-card">
-    <ion-list lines="full" class="menu-list">
-      <ion-item button detail (click)="onHelpSupport()">
-        <ion-icon name="help-circle-outline" slot="start" color="medium"></ion-icon>
-        <ion-label>Help & Support</ion-label>
-      </ion-item>
-      <ion-item button detail lines="none" (click)="onTermsOfService()">
-        <ion-icon name="document-text-outline" slot="start" color="medium"></ion-icon>
-        <ion-label>Terms of Service</ion-label>
-      </ion-item>
-    </ion-list>
-  </ion-card>
-
-  <!-- Danger Zone -->
-  <ion-card class="danger-card">
+  <!-- Log Out - Standalone for clarity -->
+  <ion-card class="logout-card">
     <ion-list lines="none" class="menu-list">
       <ion-item button (click)="onLogout()">
         <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
@@ -244,4 +279,5 @@
   <div class="version-info">
     <p>Wellness App v1.0.0</p>
   </div>
+  }
 </ion-content>

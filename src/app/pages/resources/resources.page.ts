@@ -16,13 +16,14 @@ import {
   IonItem,
   IonLabel,
   IonChip,
-  IonButtons,
-  IonBackButton,
   IonSearchbar,
   IonSegment,
   IonSegmentButton,
   IonAccordionGroup,
   IonAccordion,
+  IonFab,
+  IonFabButton,
+  IonFabList,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
@@ -40,7 +41,9 @@ import {
   helpCircleOutline,
   chevronForwardOutline,
   starOutline,
+  listOutline,
 } from 'ionicons/icons';
+import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
 
 interface CrisisResource {
   id: string;
@@ -90,18 +93,21 @@ interface SupportProgram {
     IonItem,
     IonLabel,
     IonChip,
-    IonButtons,
-    IonBackButton,
     IonSearchbar,
     IonSegment,
     IonSegmentButton,
     IonAccordionGroup,
     IonAccordion,
+    IonFab,
+    IonFabButton,
+    IonFabList,
+    SkeletonComponent,
   ],
   templateUrl: './resources.page.html',
   styleUrl: './resources.page.scss',
 })
 export class ResourcesPage implements OnInit {
+  isLoading = true;
   searchQuery: string = '';
   selectedCategory: string = 'all';
 
@@ -257,10 +263,20 @@ export class ResourcesPage implements OnInit {
       helpCircleOutline,
       chevronForwardOutline,
       starOutline,
+      listOutline,
     });
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.loadResources();
+  }
+
+  private loadResources(): void {
+    this.isLoading = true;
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 1000);
+  }
 
   get filteredResources(): Resource[] {
     let filtered = this.resources;
@@ -341,6 +357,18 @@ export class ResourcesPage implements OnInit {
         return 'success';
       default:
         return 'medium';
+    }
+  }
+
+  onCrisisFabCall(): void {
+    // Default to 988 Suicide & Crisis Lifeline
+    window.location.href = 'tel:988';
+  }
+
+  scrollToCrisisSection(): void {
+    const crisisCard = document.querySelector('.crisis-card');
+    if (crisisCard) {
+      crisisCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 }

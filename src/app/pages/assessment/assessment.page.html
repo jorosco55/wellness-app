@@ -5,6 +5,10 @@
 </ion-header>
 
 <ion-content class="ion-padding">
+  <!-- Skeleton Loading State -->
+  @if (isLoading) {
+    <app-skeleton type="assessment" [count]="4"></app-skeleton>
+  } @else {
   <!-- Header Section -->
   <div class="page-header">
     <h1 class="page-title">Your Assessments</h1>
@@ -31,62 +35,46 @@
   @if (selectedSegment === 'available') {
     <div class="assessments-section">
       @for (assessment of assessments; track assessment.id) {
-        <ion-card class="assessment-card" [class.overdue]="assessment.status === 'overdue'">
+        <ion-card
+          class="assessment-card assessment-card--clickable"
+          [class.overdue]="assessment.status === 'overdue'"
+          (click)="onAssessmentAction(assessment)"
+          button>
           <ion-card-header>
             <div class="card-header-content">
               <div class="header-left">
-                <ion-chip [color]="getCategoryColor(assessment.category)" class="category-chip">
-                  {{ assessment.category }}
-                </ion-chip>
+                <div class="card-meta-row">
+                  <ion-chip [color]="getCategoryColor(assessment.category)" class="category-chip">
+                    {{ assessment.category }}
+                  </ion-chip>
+                  <span class="meta-duration">
+                    <ion-icon name="time-outline"></ion-icon>
+                    {{ assessment.duration }}
+                  </span>
+                </div>
                 <ion-card-title>{{ assessment.title }}</ion-card-title>
                 <ion-card-subtitle>{{ assessment.description }}</ion-card-subtitle>
               </div>
-              <ion-chip [color]="getStatusColor(assessment.status)" class="status-chip">
-                <ion-icon [name]="getStatusIcon(assessment.status)"></ion-icon>
-                {{ getStatusLabel(assessment.status) }}
-              </ion-chip>
             </div>
           </ion-card-header>
           <ion-card-content>
-            <div class="assessment-meta">
-              <div class="meta-item">
-                <ion-icon name="time-outline"></ion-icon>
-                <span>{{ assessment.duration }}</span>
+            <div class="assessment-footer">
+              <div class="assessment-status-info">
+                @if (assessment.dueDate && assessment.status !== 'completed') {
+                  <span class="due-date" [class.overdue-text]="assessment.status === 'overdue'">
+                    Due: {{ assessment.dueDate }}
+                  </span>
+                }
+                @if (assessment.lastCompleted) {
+                  <span class="completed-date">
+                    Completed: {{ assessment.lastCompleted }}
+                  </span>
+                }
               </div>
-              <div class="meta-item">
-                <ion-icon name="calendar-outline"></ion-icon>
-                <span>{{ assessment.frequency }}</span>
+              <div class="assessment-action-indicator" [class]="'action-' + getStatusColor(assessment.status)">
+                <span class="action-label">{{ getActionLabel(assessment.status) }}</span>
+                <ion-icon name="chevron-forward-outline"></ion-icon>
               </div>
-              @if (assessment.dueDate && assessment.status !== 'completed') {
-                <div class="meta-item" [class.overdue-text]="assessment.status === 'overdue'">
-                  <ion-icon name="alert-circle-outline"></ion-icon>
-                  <span>Due: {{ assessment.dueDate }}</span>
-                </div>
-              }
-              @if (assessment.lastCompleted) {
-                <div class="meta-item completed-text">
-                  <ion-icon name="checkmark-circle-outline"></ion-icon>
-                  <span>Completed: {{ assessment.lastCompleted }}</span>
-                </div>
-              }
-            </div>
-            <div class="assessment-actions">
-              @if (assessment.status === 'in_progress') {
-                <ion-button expand="block" (click)="onContinueAssessment(assessment)">
-                  Continue Assessment
-                  <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
-                </ion-button>
-              } @else if (assessment.status !== 'completed') {
-                <ion-button expand="block" [color]="assessment.status === 'overdue' ? 'danger' : 'primary'" (click)="onStartAssessment(assessment)">
-                  Start Assessment
-                  <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
-                </ion-button>
-              } @else {
-                <ion-button expand="block" fill="outline" (click)="onStartAssessment(assessment)">
-                  Retake Assessment
-                  <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
-                </ion-button>
-              }
             </div>
           </ion-card-content>
         </ion-card>
@@ -160,5 +148,6 @@
         </ion-card>
       }
     </div>
+  }
   }
 </ion-content>

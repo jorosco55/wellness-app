@@ -1,37 +1,87 @@
 // Tabs Page Styles
+// Using design tokens from global styles
 
 ion-tab-bar {
-  --background: var(--ion-card-background, #fff);
-  --border: 1px solid #e2e8f0;
+  --background: var(--ion-card-background);
+  --border: 1px solid var(--app-border-subtle);
   padding-bottom: env(safe-area-inset-bottom);
-  height: 56px;
+  height: 60px;
+  box-shadow: 0 -2px 0 var(--app-border-subtle); // Subtle top shadow for separation
 }
 
 ion-tab-button {
-  --color: #94a3b8;
+  --color: var(--app-text-muted);
   --color-selected: var(--ion-color-primary);
-  --padding-top: 6px;
-  --padding-bottom: 6px;
+  --padding-top: var(--app-space-sm);
+  --padding-bottom: var(--app-space-sm);
+  // Ensure minimum touch target of 44x44px
+  min-width: 64px;
+  min-height: 44px;
+  transition: color var(--app-transition-fast, 0.15s ease), transform var(--app-transition-fast, 0.15s ease);
+  position: relative;
 
   ion-icon {
     font-size: 1.4rem;
-    margin-bottom: 2px;
+    margin-bottom: var(--app-space-xs);
+    transition: font-size var(--app-transition-fast, 0.15s ease), transform var(--app-transition-fast, 0.15s ease);
   }
 
   ion-label {
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.2px;
+    transition: font-weight var(--app-transition-fast, 0.15s ease);
+  }
+
+  // Hover state for desktop
+  &:hover:not(.tab-selected) {
+    --color: var(--app-text-secondary);
+
+    ion-icon {
+      transform: translateY(-1px);
+    }
+  }
+
+  // Active/pressed state
+  &:active {
+    transform: scale(0.96);
   }
 
   &.tab-selected {
     ion-icon {
       font-size: 1.5rem;
+      transform: translateY(-1px);
     }
 
     ion-label {
       font-weight: 600;
     }
+
+    // Active indicator dot
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ion-color-primary);
+      opacity: 0;
+      animation: fadeInDot var(--app-transition-normal, 0.2s ease) forwards;
+    }
+  }
+}
+
+@keyframes fadeInDot {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
   }
 }
 
@@ -44,6 +94,33 @@ ion-tab-button {
 
     ion-icon {
       font-size: 1.5rem;
+    }
+
+    &.tab-selected::after {
+      bottom: 8px;
+    }
+  }
+}
+
+// Tablet and larger - more spacing
+@media (min-width: 640px) {
+  ion-tab-bar {
+    height: 64px;
+  }
+
+  ion-tab-button {
+    ion-icon {
+      font-size: 1.5rem;
+    }
+
+    ion-label {
+      font-size: 0.75rem;
+    }
+
+    &.tab-selected::after {
+      bottom: 8px;
+      width: 6px;
+      height: 6px;
     }
   }
 }

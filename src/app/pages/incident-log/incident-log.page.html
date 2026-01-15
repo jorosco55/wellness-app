@@ -33,6 +33,23 @@
   <!-- New Incident Form -->
   @if (selectedSegment === 'new') {
     <div class="form-section">
+      <!-- Form Error Banner -->
+      @if (showFormErrorBanner) {
+        <div class="form-error-banner">
+          <div class="error-banner-icon">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+          </div>
+          <div class="error-banner-content">
+            <h3 class="error-banner-title">Please fix the following errors</h3>
+            <ul class="error-banner-list">
+              @for (error of getFormErrors(); track error) {
+                <li>{{ error }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+
       <!-- Confidentiality Notice -->
       <ion-card class="notice-card">
         <ion-card-content>
@@ -69,48 +86,74 @@
       </ion-card>
 
       <!-- Incident Type -->
-      <ion-card class="form-card">
+      <ion-card class="form-card" [class.has-error]="hasFieldError('type')">
         <ion-card-header>
-          <ion-card-title>Type of Incident</ion-card-title>
+          <ion-card-title>Type of Incident <span class="required-indicator">*</span></ion-card-title>
         </ion-card-header>
         <ion-card-content>
           <ion-select
             [(ngModel)]="form.type"
             placeholder="Select incident type"
             interface="action-sheet"
-            class="type-select">
+            class="type-select"
+            [class.select-error]="hasFieldError('type')"
+            (ionChange)="markFieldTouched('type')">
             @for (type of incidentTypes; track type.value) {
               <ion-select-option [value]="type.value">{{ type.label }}</ion-select-option>
             }
           </ion-select>
+          @if (hasFieldError('type')) {
+            <div class="form-error">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span>{{ getFieldErrorMessage('type') }}</span>
+            </div>
+          }
+          @if (isFieldValid('type')) {
+            <div class="form-success">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>Incident type selected</span>
+            </div>
+          }
         </ion-card-content>
       </ion-card>
 
       <!-- Severity Level -->
-      <ion-card class="form-card">
+      <ion-card class="form-card" [class.has-error]="hasFieldError('severity')">
         <ion-card-header>
-          <ion-card-title>Personal Impact Level</ion-card-title>
+          <ion-card-title>Personal Impact Level <span class="required-indicator">*</span></ion-card-title>
         </ion-card-header>
         <ion-card-content>
-          <div class="severity-options">
+          <div class="severity-options" [class.severity-options-error]="hasFieldError('severity')">
             @for (level of severityLevels; track level.value) {
               <div
                 class="severity-option"
                 [class.selected]="form.severity === level.value"
                 [class]="'severity-' + level.value"
-                (click)="form.severity = level.value">
+                (click)="form.severity = level.value; markFieldTouched('severity')">
                 <span class="severity-label">{{ level.label }}</span>
                 <span class="severity-description">{{ level.description }}</span>
               </div>
             }
           </div>
+          @if (hasFieldError('severity')) {
+            <div class="form-error">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span>{{ getFieldErrorMessage('severity') }}</span>
+            </div>
+          }
+          @if (isFieldValid('severity')) {
+            <div class="form-success">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>Impact level selected</span>
+            </div>
+          }
         </ion-card-content>
       </ion-card>
 
       <!-- Description -->
-      <ion-card class="form-card">
+      <ion-card class="form-card" [class.has-error]="hasFieldError('description')">
         <ion-card-header>
-          <ion-card-title>Brief Description</ion-card-title>
+          <ion-card-title>Brief Description <span class="required-indicator">*</span></ion-card-title>
         </ion-card-header>
         <ion-card-content>
           <ion-textarea
@@ -119,8 +162,27 @@
             [rows]="3"
             [autoGrow]="true"
             fill="outline"
-            class="description-input">
+            class="description-input"
+            [class.textarea-error]="hasFieldError('description')"
+            (ionBlur)="markFieldTouched('description')">
           </ion-textarea>
+          <div class="form-helper">
+            <span [class.error-text]="hasFieldError('description') && form.description.length > 0 && form.description.length < 10">
+              {{ form.description.length }}/10 minimum characters
+            </span>
+          </div>
+          @if (hasFieldError('description')) {
+            <div class="form-error">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span>{{ getFieldErrorMessage('description') }}</span>
+            </div>
+          }
+          @if (isFieldValid('description')) {
+            <div class="form-success">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>Description provided</span>
+            </div>
+          }
         </ion-card-content>
       </ion-card>
 

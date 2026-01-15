@@ -1,20 +1,33 @@
 // Dashboard Page Styles
+// Using design tokens from global styles
 
 .welcome-section {
-  margin-bottom: 16px;
-  padding: 0 4px;
+  margin-bottom: var(--app-space-md);
+  padding: 0 var(--app-space-xs);
+  animation: fadeIn var(--app-transition-slow, 0.3s ease-out) forwards;
 
   .welcome-title {
     font-size: 1.75rem;
     font-weight: 700;
-    color: var(--ion-color-dark);
-    margin: 0 0 4px 0;
+    color: var(--app-text-primary);
+    margin: 0 0 var(--app-space-xs) 0;
   }
 
   .welcome-subtitle {
     font-size: 0.95rem;
-    color: #64748b;
+    color: var(--app-text-secondary);
     margin: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -24,7 +37,7 @@
     display: flex;
     align-items: baseline;
     justify-content: center;
-    margin-bottom: 12px;
+    margin-bottom: var(--app-space-md);
   }
 
   .wellness-score {
@@ -47,20 +60,21 @@
 
   .score-max {
     font-size: 1.25rem;
-    color: #94a3b8;
-    margin-left: 4px;
+    color: var(--app-text-muted);
+    margin-left: var(--app-space-xs);
   }
 
   ion-progress-bar {
     height: 8px;
-    border-radius: 4px;
-    margin-bottom: 8px;
+    border-radius: var(--app-radius-full);
+    margin-bottom: var(--app-space-sm);
   }
 
   .view-more-btn {
     --padding-start: 0;
     --padding-end: 0;
-    margin-top: 8px;
+    --box-shadow: none;
+    margin-top: var(--app-space-sm);
     font-size: 0.875rem;
   }
 }
@@ -73,19 +87,22 @@
   }
 
   .alert-item {
-    --padding-start: 0;
-    --padding-end: 0;
+    --padding-start: 8px;
+    --padding-end: 8px;
     --inner-padding-end: 0;
     --background: transparent;
-    --min-height: 40px;
+    // Ensure minimum touch target of 44px
+    --min-height: 48px;
+    min-height: 48px;
 
     ion-icon {
       font-size: 1.25rem;
-      margin-right: 12px;
+      margin-right: var(--app-space-md);
     }
 
     ion-label {
       font-size: 0.9rem;
+      color: var(--app-text-primary);
     }
   }
 
@@ -93,15 +110,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 16px 0;
+    padding: var(--app-space-md) 0;
 
     ion-icon {
       font-size: 2.5rem;
-      margin-bottom: 8px;
+      margin-bottom: var(--app-space-sm);
     }
 
     p {
-      color: #64748b;
+      color: var(--app-text-secondary);
       margin: 0;
     }
   }
@@ -110,26 +127,50 @@
 // Quick Actions Card Styling
 .quick-actions-card {
   .action-btn {
-    --border-radius: 12px;
-    --padding-top: 16px;
-    --padding-bottom: 16px;
+    --border-radius: var(--app-radius-lg);
+    --padding-top: var(--app-space-md);
+    --padding-bottom: var(--app-space-md);
+    --border-color: var(--app-border-default);
+    --background: var(--app-surface-sunken);
+    --background-hover: var(--app-surface-hover);
+    // Ensure minimum touch target (using taller for this button style)
+    min-height: 80px;
     height: auto;
-    margin: 4px 0;
+    margin: var(--app-space-xs) 0;
+    -webkit-tap-highlight-color: transparent;
+
+    // Hard shadow for action buttons
+    &[fill="outline"] {
+      box-shadow: var(--app-shadow-sm);
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+      &:hover {
+        box-shadow: var(--app-shadow-md);
+        transform: translate(-1px, -1px);
+      }
+
+      &:active {
+        box-shadow: var(--app-shadow-pressed);
+        transform: translate(1px, 1px);
+      }
+    }
 
     .action-content {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: var(--app-space-sm);
 
       ion-icon {
         font-size: 1.75rem;
+        color: var(--ion-color-primary);
       }
 
       span {
         font-size: 0.8rem;
         font-weight: 500;
         text-transform: none;
+        color: var(--app-text-primary);
       }
     }
   }
@@ -143,12 +184,19 @@
   }
 
   .upcoming-item {
-    --padding-start: 0;
+    --padding-start: 8px;
+    --padding-end: 8px;
     --background: transparent;
+    --border-color: var(--app-border-subtle);
+    // Ensure minimum touch target of 44px
+    --min-height: 56px;
+    min-height: 56px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 
     ion-icon {
       font-size: 1.25rem;
-      margin-right: 12px;
+      margin-right: var(--app-space-md);
     }
 
     ion-label {
@@ -156,11 +204,12 @@
         font-size: 0.95rem;
         font-weight: 500;
         margin-bottom: 2px;
+        color: var(--app-text-primary);
       }
 
       p {
         font-size: 0.8rem;
-        color: #64748b;
+        color: var(--app-text-secondary);
       }
     }
 
@@ -173,13 +222,15 @@
 }
 
 // Responsive adjustments
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .welcome-section {
     .welcome-title {
       font-size: 2rem;
     }
   }
+}
 
+@media (min-width: 768px) {
   .score-card {
     .wellness-score {
       font-size: 3.5rem;

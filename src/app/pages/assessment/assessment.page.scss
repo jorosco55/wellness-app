@@ -1,30 +1,32 @@
 // Assessment Page Styles
+// Using design tokens from global styles
 
 .page-header {
-  margin-bottom: 20px;
-  padding: 0 4px;
+  margin-bottom: var(--app-space-lg, 20px);
+  padding: 0 var(--app-space-xs, 4px);
+  animation: fadeIn var(--app-transition-slow, 0.3s ease-out) forwards;
 
   .page-title {
     font-size: 1.75rem;
     font-weight: 700;
-    color: var(--ion-color-dark);
-    margin: 0 0 4px 0;
+    color: var(--app-text-primary);
+    margin: 0 0 var(--app-space-xs, 4px) 0;
   }
 
   .page-subtitle {
     font-size: 0.95rem;
-    color: #64748b;
-    margin: 0 0 12px 0;
+    color: var(--app-text-secondary);
+    margin: 0 0 var(--app-space-sm, 12px) 0;
   }
 
   .overdue-banner {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--app-space-sm, 8px);
     background: rgba(var(--ion-color-danger-rgb), 0.1);
     color: var(--ion-color-danger);
-    padding: 10px 14px;
-    border-radius: 8px;
+    padding: var(--app-space-sm, 10px) var(--app-space-md, 14px);
+    border-radius: var(--app-radius-sm, 8px);
     font-size: 0.9rem;
     font-weight: 500;
 
@@ -34,101 +36,182 @@
   }
 }
 
-ion-segment {
-  margin-bottom: 16px;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-// Assessment Cards
+ion-segment {
+  margin-bottom: var(--app-space-md, 16px);
+}
+
+// Assessment Cards - Consolidated Single Action Design
 .assessments-section {
   .assessment-card {
-    margin-bottom: 16px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: var(--app-space-sm, 12px);
+    border-radius: var(--app-radius-lg, 12px);
+    box-shadow: var(--app-shadow-md, 3px 3px 0 rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--app-border-subtle, #e8e5e0);
+    background: var(--ion-card-background, #ffffff);
+    transition: transform var(--app-transition-fast, 0.15s ease), box-shadow var(--app-transition-fast, 0.15s ease);
 
     &.overdue {
       border-left: 4px solid var(--ion-color-danger);
+      background: rgba(var(--ion-color-danger-rgb), 0.03);
+    }
+
+    &.assessment-card--clickable {
+      cursor: pointer;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--app-shadow-lg, 4px 4px 0 rgba(0, 0, 0, 0.12));
+      }
+
+      &:active {
+        transform: translateY(0);
+        box-shadow: var(--app-shadow-pressed, 2px 2px 0 rgba(0, 0, 0, 0.08));
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ion-color-primary);
+        outline-offset: 2px;
+      }
     }
 
     ion-card-header {
-      padding-bottom: 8px;
+      padding-bottom: var(--app-space-xs, 4px);
     }
 
     .card-header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-
       .header-left {
         flex: 1;
+      }
+
+      .card-meta-row {
+        display: flex;
+        align-items: center;
+        gap: var(--app-space-sm, 12px);
+        margin-bottom: var(--app-space-sm, 8px);
       }
 
       .category-chip {
         font-size: 0.7rem;
         height: 22px;
-        margin: 0 0 8px 0;
+        margin: 0;
         text-transform: capitalize;
       }
 
-      .status-chip {
-        font-size: 0.75rem;
-        height: 26px;
-        flex-shrink: 0;
+      .meta-duration {
+        display: flex;
+        align-items: center;
+        gap: var(--app-space-xs, 4px);
+        font-size: 0.8rem;
+        color: var(--app-text-secondary);
 
         ion-icon {
-          margin-right: 4px;
+          font-size: 0.9rem;
         }
       }
     }
 
     ion-card-title {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: var(--app-space-xs, 4px);
+      color: var(--app-text-primary);
     }
 
     ion-card-subtitle {
       font-size: 0.85rem;
-      color: #64748b;
+      color: var(--app-text-secondary);
+      line-height: 1.4;
+    }
+
+    ion-card-content {
+      padding-top: var(--app-space-sm, 8px);
+      padding-bottom: var(--app-space-sm, 12px);
     }
   }
 }
 
-.assessment-meta {
+// Consolidated Assessment Footer
+.assessment-footer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 16px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--app-space-sm, 10px);
+  border-top: 1px solid var(--app-border-subtle, rgba(0, 0, 0, 0.06));
+}
 
-  .meta-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.85rem;
-    color: #64748b;
+.assessment-status-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 
-    ion-icon {
-      font-size: 1rem;
-    }
+  .due-date,
+  .completed-date {
+    font-size: 0.8rem;
+    color: var(--app-text-secondary);
+  }
 
-    &.overdue-text {
-      color: var(--ion-color-danger);
-      font-weight: 500;
-    }
+  .due-date.overdue-text {
+    color: var(--ion-color-danger);
+    font-weight: 500;
+  }
 
-    &.completed-text {
-      color: var(--ion-color-success);
-    }
+  .completed-date {
+    color: var(--ion-color-success);
   }
 }
 
-.assessment-actions {
-  ion-button {
-    margin: 0;
-    --border-radius: 8px;
-    font-weight: 500;
+.assessment-action-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  // Ensure minimum touch target of 44px
+  min-height: 44px;
+  padding: var(--app-space-sm, 10px) var(--app-space-md, 14px);
+  border-radius: var(--app-radius-sm, 8px);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background-color var(--app-transition-fast, 0.15s ease), transform var(--app-transition-fast, 0.15s ease);
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 1rem;
+    transition: transform var(--app-transition-fast, 0.15s ease);
+  }
+
+  // Hover state shifts the chevron
+  &:hover ion-icon {
+    transform: translateX(2px);
+  }
+
+  &.action-primary {
+    background: rgba(var(--ion-color-primary-rgb), 0.1);
+    color: var(--ion-color-primary);
+  }
+
+  &.action-warning {
+    background: rgba(var(--ion-color-warning-rgb), 0.15);
+    color: var(--ion-color-warning-shade);
+  }
+
+  &.action-danger {
+    background: rgba(var(--ion-color-danger-rgb), 0.1);
+    color: var(--ion-color-danger);
+  }
+
+  &.action-success {
+    background: rgba(var(--ion-color-success-rgb), 0.1);
+    color: var(--ion-color-success-shade);
   }
 }
 
@@ -141,12 +224,26 @@ ion-segment {
 
   .history-item {
     --background: var(--ion-card-background, #fff);
-    --padding-start: 12px;
-    --padding-end: 12px;
-    --inner-padding-end: 8px;
-    margin-bottom: 8px;
-    border-radius: 10px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    --padding-start: var(--app-space-md, 14px);
+    --padding-end: var(--app-space-md, 14px);
+    --inner-padding-end: var(--app-space-sm, 10px);
+    // Ensure minimum touch target of 44px
+    --min-height: 64px;
+    min-height: 64px;
+    margin-bottom: var(--app-space-sm, 8px);
+    border-radius: var(--app-radius-md, 10px);
+    box-shadow: var(--app-shadow-sm, 0 1px 4px rgba(0, 0, 0, 0.06));
+    cursor: pointer;
+    transition: transform var(--app-transition-fast, 0.15s ease), box-shadow var(--app-transition-fast, 0.15s ease);
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--app-shadow-md, 0 2px 8px rgba(0, 0, 0, 0.1));
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
 
     .history-icon-wrapper {
       display: flex;
@@ -154,7 +251,7 @@ ion-segment {
       justify-content: center;
       width: 40px;
       height: 40px;
-      border-radius: 10px;
+      border-radius: var(--app-radius-md, 10px);
       background: rgba(var(--ion-color-primary-rgb), 0.1);
 
       ion-icon {
@@ -166,15 +263,16 @@ ion-segment {
       h2 {
         font-size: 0.95rem;
         font-weight: 500;
-        margin-bottom: 4px;
+        margin-bottom: var(--app-space-xs, 4px);
+        color: var(--app-text-primary);
       }
 
       .history-date {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: var(--app-space-xs, 4px);
         font-size: 0.8rem;
-        color: #64748b;
+        color: var(--app-text-secondary);
 
         ion-icon {
           font-size: 0.9rem;
@@ -206,7 +304,7 @@ ion-segment {
 
       .score-max {
         font-size: 0.85rem;
-        color: #94a3b8;
+        color: var(--app-text-muted);
       }
     }
   }
@@ -218,25 +316,25 @@ ion-segment {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 32px 16px;
+    padding: var(--app-space-xl, 32px) var(--app-space-md, 16px);
     text-align: center;
 
     ion-icon {
       font-size: 3rem;
-      color: #94a3b8;
-      margin-bottom: 16px;
+      color: var(--app-text-muted);
+      margin-bottom: var(--app-space-md, 16px);
     }
 
     h3 {
       font-size: 1.1rem;
       font-weight: 600;
-      color: var(--ion-color-dark);
-      margin: 0 0 8px 0;
+      color: var(--app-text-primary);
+      margin: 0 0 var(--app-space-sm, 8px) 0;
     }
 
     p {
       font-size: 0.9rem;
-      color: #64748b;
+      color: var(--app-text-secondary);
       margin: 0;
     }
   }
@@ -244,13 +342,13 @@ ion-segment {
 
 // Summary Card
 .summary-card {
-  margin-top: 16px;
-  border-radius: 12px;
+  margin-top: var(--app-space-md, 16px);
+  border-radius: var(--app-radius-lg, 12px);
 
   ion-card-title {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--app-space-sm, 8px);
     font-size: 1rem;
 
     ion-icon {
@@ -262,17 +360,17 @@ ion-segment {
     display: flex;
     justify-content: space-around;
     text-align: center;
-    padding-top: 8px;
+    padding-top: var(--app-space-sm, 8px);
 
     .stat-item {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--app-space-xs, 4px);
 
       .stat-value {
         font-size: 1.5rem;
         font-weight: 700;
-        color: var(--ion-color-dark);
+        color: var(--app-text-primary);
 
         &.success {
           color: var(--ion-color-success);
@@ -281,7 +379,7 @@ ion-segment {
 
       .stat-label {
         font-size: 0.8rem;
-        color: #64748b;
+        color: var(--app-text-secondary);
       }
     }
   }
