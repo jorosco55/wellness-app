@@ -5,6 +5,25 @@
 </ion-header>
 
 <ion-content class="ion-padding">
+  <!-- Crisis FAB - Always Visible for Immediate Access -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="crisis-fab">
+    <ion-fab-button color="danger" (click)="onCrisisFabCall()">
+      <ion-icon name="call-outline"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button color="danger" (click)="onTextCrisisLine(crisisResources[0])" title="Text 988">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="medium" (click)="scrollToCrisisSection()" title="View All Crisis Resources">
+        <ion-icon name="list-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+
+  <!-- Skeleton Loading State -->
+  @if (isLoading) {
+    <app-skeleton type="resource"></app-skeleton>
+  } @else {
   <!-- Page Header -->
   <div class="page-header">
     <h1 class="page-title">Wellness Resources</h1>
@@ -152,4 +171,5 @@
       </div>
     }
   </ion-list>
+  }
 </ion-content>

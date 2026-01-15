@@ -8,8 +8,6 @@ import {
   IonTitle,
   IonContent,
   IonCard,
-  IonCardHeader,
-  IonCardTitle,
   IonCardContent,
   IonButton,
   IonIcon,
@@ -18,12 +16,10 @@ import {
   IonLabel,
   IonToggle,
   IonButtons,
-  IonBackButton,
   IonAvatar,
   IonChip,
-  IonNote,
-  IonItemDivider,
-  IonItemGroup,
+  IonAccordionGroup,
+  IonAccordion,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
@@ -46,7 +42,10 @@ import {
   calendarOutline,
   trendingUpOutline,
   heartOutline,
+  settingsOutline,
+  chevronDownOutline,
 } from 'ionicons/icons';
+import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
 
 interface UserProfile {
   id: string;
@@ -89,8 +88,6 @@ interface Achievement {
     IonTitle,
     IonContent,
     IonCard,
-    IonCardHeader,
-    IonCardTitle,
     IonCardContent,
     IonButton,
     IonIcon,
@@ -99,17 +96,18 @@ interface Achievement {
     IonLabel,
     IonToggle,
     IonButtons,
-    IonBackButton,
     IonAvatar,
     IonChip,
-    IonNote,
-    IonItemDivider,
-    IonItemGroup,
+    IonAccordionGroup,
+    IonAccordion,
+    SkeletonComponent,
   ],
   templateUrl: './profile.page.html',
   styleUrl: './profile.page.scss',
 })
 export class ProfilePage implements OnInit {
+  isLoading = true;
+
   user: UserProfile = {
     id: '1',
     firstName: 'Jason',
@@ -185,10 +183,21 @@ export class ProfilePage implements OnInit {
       calendarOutline,
       trendingUpOutline,
       heartOutline,
+      settingsOutline,
+      chevronDownOutline,
     });
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.loadProfile();
+  }
+
+  private loadProfile(): void {
+    this.isLoading = true;
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 1000);
+  }
 
   get userInitials(): string {
     return `${this.user.firstName.charAt(0)}${this.user.lastName.charAt(0)}`;

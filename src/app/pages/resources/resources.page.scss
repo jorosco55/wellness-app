@@ -1,33 +1,94 @@
 // Resources Page Styles
+// Using design tokens from global styles
+
+// Crisis FAB - Always Accessible Emergency Support
+.crisis-fab {
+  --background: var(--ion-color-danger);
+  margin-bottom: var(--app-space-md, 16px);
+  margin-right: var(--app-space-sm, 8px);
+
+  ion-fab-button {
+    --box-shadow: var(--app-shadow-md, 3px 3px 0 rgba(0, 0, 0, 0.2));
+    transition: transform var(--app-transition-fast, 0.15s ease), box-shadow var(--app-transition-fast, 0.15s ease);
+
+    &:active {
+      transform: scale(0.95);
+      --box-shadow: var(--app-shadow-pressed, 1px 1px 0 rgba(0, 0, 0, 0.2));
+    }
+  }
+
+  ion-fab-button[color="danger"] {
+    --background: var(--ion-color-danger);
+    --background-hover: var(--ion-color-danger-shade);
+    --background-activated: var(--ion-color-danger-shade);
+  }
+
+  ion-fab-list {
+    ion-fab-button {
+      --box-shadow: var(--app-shadow-sm, 2px 2px 0 rgba(0, 0, 0, 0.15));
+      margin-bottom: var(--app-space-sm, 8px);
+    }
+  }
+}
+
+// FAB Label (visible on larger screens)
+@media (min-width: 768px) {
+  .crisis-fab {
+    ion-fab-button {
+      width: auto;
+      --padding-start: 16px;
+      --padding-end: 20px;
+
+      &::after {
+        content: 'Crisis Line';
+        margin-left: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
 
 .page-header {
-  margin-bottom: 20px;
-  padding: 0 4px;
+  margin-bottom: var(--app-space-lg, 20px);
+  padding: 0 var(--app-space-xs, 4px);
+  animation: fadeIn var(--app-transition-slow, 0.3s ease-out) forwards;
 
   .page-title {
     font-size: 1.75rem;
     font-weight: 700;
-    color: var(--ion-color-dark);
-    margin: 0 0 4px 0;
+    color: var(--app-text-primary);
+    margin: 0 0 var(--app-space-xs, 4px) 0;
   }
 
   .page-subtitle {
     font-size: 0.95rem;
-    color: #64748b;
+    color: var(--app-text-secondary);
     margin: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 // Crisis Card Styles
 .crisis-card {
-  margin-bottom: 16px;
-  border-radius: 12px;
+  margin-bottom: var(--app-space-md, 16px);
+  border-radius: var(--app-radius-lg, 12px);
   border-left: 4px solid var(--ion-color-danger);
 
   ion-card-title {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--app-space-sm, 8px);
     font-size: 1.1rem;
 
     ion-icon {
@@ -36,12 +97,12 @@
   }
 
   ion-card-subtitle {
-    margin-top: 4px;
+    margin-top: var(--app-space-xs, 4px);
   }
 
   ion-accordion-group {
     ion-accordion {
-      margin-bottom: 8px;
+      margin-bottom: var(--app-space-sm, 8px);
 
       &:last-child {
         margin-bottom: 0;
@@ -50,14 +111,14 @@
   }
 
   .crisis-item {
-    --background: #fef2f2;
-    --padding-start: 12px;
-    --padding-end: 12px;
-    border-radius: 8px;
+    --background: rgba(var(--ion-color-danger-rgb), 0.05);
+    --padding-start: var(--app-space-sm, 12px);
+    --padding-end: var(--app-space-sm, 12px);
+    border-radius: var(--app-radius-sm, 8px);
 
     ion-icon {
       font-size: 1.25rem;
-      margin-right: 12px;
+      margin-right: var(--app-space-sm, 12px);
     }
 
     ion-label {
@@ -65,32 +126,33 @@
         font-size: 0.95rem;
         font-weight: 600;
         margin-bottom: 2px;
+        color: var(--app-text-primary);
       }
 
       p {
         font-size: 0.8rem;
-        color: #64748b;
+        color: var(--app-text-secondary);
       }
     }
   }
 
   .crisis-content {
-    padding: 12px 16px 16px;
-    background: #fff5f5;
+    padding: var(--app-space-sm, 12px) var(--app-space-md, 16px) var(--app-space-md, 16px);
+    background: rgba(var(--ion-color-danger-rgb), 0.03);
 
     .crisis-description {
       font-size: 0.9rem;
-      color: #64748b;
-      margin: 0 0 12px 0;
+      color: var(--app-text-secondary);
+      margin: 0 0 var(--app-space-sm, 12px) 0;
     }
 
     .crisis-actions {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--app-space-sm, 8px);
 
       ion-button {
-        --border-radius: 8px;
+        --border-radius: var(--app-radius-sm, 8px);
         margin: 0;
       }
     }
@@ -120,12 +182,16 @@
 
   .program-item {
     --background: #f8fafc;
-    --padding-start: 12px;
-    --padding-end: 12px;
+    --padding-start: 14px;
+    --padding-end: 14px;
+    // Ensure comfortable touch target (80px is well above 44px minimum)
     --min-height: 80px;
+    min-height: 80px;
     margin-bottom: 10px;
     border-radius: 10px;
     border: 1px solid #e2e8f0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 
     &:last-child {
       margin-bottom: 0;
@@ -277,12 +343,17 @@
 
   .resource-item {
     --background: var(--ion-card-background, #fff);
-    --padding-start: 12px;
-    --padding-end: 12px;
-    --inner-padding-end: 8px;
+    --padding-start: 14px;
+    --padding-end: 14px;
+    --inner-padding-end: 10px;
+    // Ensure minimum touch target of 44px
+    --min-height: 64px;
+    min-height: 64px;
     margin-bottom: 10px;
     border-radius: 10px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 
     .resource-icon-wrapper {
       display: flex;

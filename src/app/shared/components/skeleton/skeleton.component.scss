@@ -1,0 +1,648 @@
+/**
+ * Skeleton Loading Component Styles
+ *
+ * Design Philosophy:
+ * - Uses soft colors matching the design system
+ * - Hard shadows applied to skeleton cards
+ * - Maintains layout consistency to prevent shifts
+ * - Animated shimmer effect for visual feedback
+ */
+
+// Base skeleton text styling
+ion-skeleton-text {
+  --background: var(--app-surface-sunken, #f4f2ef);
+  --background-rgb: 244, 242, 239;
+  border-radius: var(--app-radius-sm, 6px);
+}
+
+// Skeleton Card Base
+.skeleton-card {
+  border-radius: var(--app-radius-lg, 14px);
+  box-shadow: var(--app-shadow-md, 3px 3px 0 rgba(61, 72, 82, 0.10));
+  border: 1px solid var(--app-border-subtle, #e8e5e0);
+  margin: var(--app-space-sm, 8px);
+  background: var(--ion-card-background, #ffffff);
+}
+
+// ========================================
+// Dashboard Skeleton
+// ========================================
+.skeleton-dashboard {
+  .skeleton-welcome {
+    margin-bottom: var(--app-space-md, 16px);
+    padding: 0 var(--app-space-xs, 4px);
+
+    .skeleton-title {
+      width: 60%;
+      height: 28px;
+      margin-bottom: var(--app-space-sm, 8px);
+    }
+
+    .skeleton-subtitle {
+      width: 45%;
+      height: 16px;
+    }
+  }
+
+  .skeleton-card-title {
+    width: 40%;
+    height: 14px;
+  }
+
+  .skeleton-score-display {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--app-space-md, 16px);
+
+    .skeleton-score {
+      width: 80px;
+      height: 48px;
+      border-radius: var(--app-radius-md, 10px);
+    }
+  }
+
+  .skeleton-progress {
+    width: 100%;
+    height: 8px;
+    border-radius: var(--app-radius-full, 9999px);
+  }
+
+  .skeleton-alert-item {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-md, 16px);
+    margin-bottom: var(--app-space-sm, 8px);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .skeleton-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .skeleton-text {
+      flex: 1;
+      height: 16px;
+    }
+  }
+
+  .skeleton-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--app-space-md, 16px);
+    background: var(--app-surface-sunken, #f4f2ef);
+    border-radius: var(--app-radius-lg, 14px);
+    border: 1px solid var(--app-border-default, #ddd9d3);
+
+    .skeleton-action-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      margin-bottom: var(--app-space-sm, 8px);
+    }
+
+    .skeleton-action-text {
+      width: 60px;
+      height: 12px;
+    }
+  }
+
+  .skeleton-list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-md, 16px);
+    padding: var(--app-space-sm, 8px) 0;
+    border-bottom: 1px solid var(--app-border-subtle, #e8e5e0);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .skeleton-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .skeleton-list-content {
+      flex: 1;
+
+      .skeleton-text {
+        width: 70%;
+        height: 16px;
+        margin-bottom: 4px;
+      }
+
+      .skeleton-text-short {
+        width: 40%;
+        height: 12px;
+      }
+    }
+
+    .skeleton-chip {
+      width: 64px;
+      height: 24px;
+      border-radius: var(--app-radius-full, 9999px);
+    }
+  }
+}
+
+// ========================================
+// Card Skeleton
+// ========================================
+.skeleton-card {
+  .skeleton-card-title {
+    width: 50%;
+    height: 16px;
+    margin-bottom: var(--app-space-sm, 8px);
+  }
+
+  .skeleton-text {
+    width: 100%;
+    height: 14px;
+    margin-bottom: var(--app-space-sm, 8px);
+  }
+
+  .skeleton-text-short {
+    width: 65%;
+    height: 14px;
+  }
+}
+
+// ========================================
+// List Skeleton
+// ========================================
+.skeleton-list {
+  background: transparent;
+  padding: 0;
+
+  .skeleton-item {
+    --background: var(--ion-card-background, #ffffff);
+    --padding-start: 12px;
+    --padding-end: 12px;
+    margin-bottom: var(--app-space-sm, 8px);
+    border-radius: var(--app-radius-md, 10px);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+    .skeleton-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--app-radius-md, 10px);
+    }
+
+    .skeleton-text {
+      width: 80%;
+      height: 14px;
+      margin-bottom: 6px;
+    }
+
+    .skeleton-text-short {
+      width: 50%;
+      height: 12px;
+    }
+  }
+}
+
+// ========================================
+// Profile Skeleton
+// ========================================
+.skeleton-profile {
+  .skeleton-profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    text-align: center;
+
+    .skeleton-avatar-large {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: var(--app-space-md, 16px);
+    }
+
+    .skeleton-name {
+      width: 150px;
+      height: 24px;
+      margin-bottom: var(--app-space-sm, 8px);
+    }
+
+    .skeleton-role {
+      width: 120px;
+      height: 16px;
+      margin-bottom: 4px;
+    }
+
+    .skeleton-department {
+      width: 160px;
+      height: 14px;
+    }
+  }
+
+  .skeleton-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--app-space-sm, 8px);
+
+    .skeleton-stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--app-space-sm, 8px) 4px;
+
+      .skeleton-stat-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        margin-bottom: 6px;
+      }
+
+      .skeleton-stat-value {
+        width: 32px;
+        height: 20px;
+        margin-bottom: 4px;
+      }
+
+      .skeleton-stat-label {
+        width: 48px;
+        height: 10px;
+      }
+    }
+  }
+
+  .skeleton-section-header {
+    width: 100px;
+    height: 14px;
+    margin: var(--app-space-md, 16px) 4px var(--app-space-sm, 8px);
+  }
+
+  .skeleton-achievements-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: hidden;
+    padding: 4px 4px 16px;
+
+    .skeleton-achievement-card {
+      min-width: 140px;
+      max-width: 140px;
+      margin: 0;
+
+      .skeleton-achievement-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        margin: 0 auto var(--app-space-sm, 8px);
+      }
+
+      .skeleton-achievement-title {
+        width: 80%;
+        height: 14px;
+        margin: 0 auto var(--app-space-xs, 4px);
+      }
+
+      .skeleton-achievement-desc {
+        width: 90%;
+        height: 10px;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .skeleton-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+}
+
+// ========================================
+// Assessment Skeleton
+// ========================================
+.skeleton-assessment {
+  .skeleton-page-header {
+    margin-bottom: var(--app-space-md, 16px);
+    padding: 0 4px;
+
+    .skeleton-title {
+      width: 60%;
+      height: 28px;
+      margin-bottom: var(--app-space-sm, 8px);
+    }
+
+    .skeleton-subtitle {
+      width: 80%;
+      height: 16px;
+    }
+  }
+
+  .skeleton-segment {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--app-radius-md, 10px);
+    margin-bottom: var(--app-space-md, 16px);
+  }
+
+  .skeleton-assessment-card {
+    .skeleton-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: var(--app-space-sm, 8px);
+
+      .skeleton-chip {
+        width: 64px;
+        height: 22px;
+        border-radius: var(--app-radius-full, 9999px);
+      }
+
+      .skeleton-duration {
+        width: 60px;
+        height: 14px;
+      }
+    }
+
+    .skeleton-card-title {
+      width: 70%;
+      height: 18px;
+      margin-bottom: 4px;
+    }
+
+    .skeleton-card-desc {
+      width: 90%;
+      height: 14px;
+    }
+
+    .skeleton-assessment-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--app-space-sm, 8px);
+      border-top: 1px solid var(--app-border-subtle, #e8e5e0);
+
+      .skeleton-date {
+        width: 100px;
+        height: 14px;
+      }
+
+      .skeleton-action-indicator {
+        width: 80px;
+        height: 32px;
+        border-radius: var(--app-radius-sm, 6px);
+      }
+    }
+  }
+}
+
+// ========================================
+// Resource Skeleton
+// ========================================
+.skeleton-resource {
+  .skeleton-page-header {
+    margin-bottom: var(--app-space-md, 16px);
+    padding: 0 4px;
+
+    .skeleton-title {
+      width: 55%;
+      height: 28px;
+      margin-bottom: var(--app-space-sm, 8px);
+    }
+
+    .skeleton-subtitle {
+      width: 75%;
+      height: 16px;
+    }
+  }
+
+  .skeleton-crisis-card {
+    border-left: 4px solid var(--app-border-default, #ddd9d3);
+
+    .skeleton-card-title {
+      width: 45%;
+      height: 18px;
+      margin-bottom: 4px;
+    }
+
+    .skeleton-card-subtitle {
+      width: 60%;
+      height: 14px;
+    }
+
+    .skeleton-crisis-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: var(--app-space-sm, 8px) 0;
+      border-bottom: 1px solid var(--app-border-subtle, #e8e5e0);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .skeleton-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .skeleton-crisis-content {
+        flex: 1;
+
+        .skeleton-text {
+          width: 70%;
+          height: 16px;
+          margin-bottom: 4px;
+        }
+
+        .skeleton-text-short {
+          width: 30%;
+          height: 12px;
+        }
+      }
+    }
+  }
+
+  .skeleton-section-header {
+    width: 120px;
+    height: 18px;
+    margin: var(--app-space-md, 16px) 4px var(--app-space-sm, 8px);
+  }
+
+  .skeleton-featured-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: hidden;
+    padding: 4px 0 16px;
+
+    .skeleton-featured-card {
+      min-width: 200px;
+      max-width: 200px;
+      margin: 0;
+
+      .skeleton-featured-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+
+      .skeleton-chip {
+        width: 50px;
+        height: 22px;
+        border-radius: var(--app-radius-full, 9999px);
+        margin-bottom: var(--app-space-sm, 8px);
+      }
+
+      .skeleton-featured-title {
+        width: 85%;
+        height: 16px;
+        margin-bottom: 4px;
+      }
+
+      .skeleton-featured-desc {
+        width: 95%;
+        height: 28px;
+      }
+    }
+  }
+
+  .skeleton-searchbar {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--app-radius-md, 10px);
+    margin-bottom: 12px;
+  }
+
+  .skeleton-segment {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--app-radius-md, 10px);
+    margin-bottom: var(--app-space-md, 16px);
+  }
+
+  .skeleton-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--app-radius-md, 10px);
+  }
+
+  .skeleton-chip {
+    width: 56px;
+    height: 24px;
+    border-radius: var(--app-radius-full, 9999px);
+  }
+}
+
+// ========================================
+// Incident Skeleton
+// ========================================
+.skeleton-incident {
+  .skeleton-page-header {
+    margin-bottom: var(--app-space-md, 16px);
+    padding: 0 4px;
+
+    .skeleton-title {
+      width: 65%;
+      height: 28px;
+      margin-bottom: var(--app-space-sm, 8px);
+    }
+
+    .skeleton-subtitle {
+      width: 75%;
+      height: 16px;
+    }
+  }
+
+  .skeleton-segment {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--app-radius-md, 10px);
+    margin-bottom: var(--app-space-md, 16px);
+  }
+
+  .skeleton-card-title {
+    width: 55%;
+    height: 16px;
+  }
+
+  .skeleton-datetime-row {
+    display: flex;
+    gap: 12px;
+
+    .skeleton-datetime {
+      flex: 1;
+      height: 64px;
+      border-radius: var(--app-radius-md, 10px);
+    }
+  }
+
+  .skeleton-select {
+    width: 100%;
+    height: 48px;
+    border-radius: var(--app-radius-md, 10px);
+  }
+
+  .skeleton-severity-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+
+    .skeleton-severity-option {
+      height: 60px;
+      border-radius: var(--app-radius-md, 10px);
+    }
+  }
+
+  .skeleton-textarea {
+    width: 100%;
+    height: 80px;
+    border-radius: var(--app-radius-md, 10px);
+  }
+
+  .skeleton-submit-btn {
+    width: 100%;
+    height: 50px;
+    border-radius: var(--app-radius-md, 10px);
+    margin-top: var(--app-space-sm, 8px);
+  }
+}
+
+// ========================================
+// Responsive Adjustments
+// ========================================
+@media (min-width: 640px) {
+  .skeleton-dashboard {
+    .skeleton-welcome .skeleton-title {
+      width: 40%;
+      height: 32px;
+    }
+  }
+
+  .skeleton-profile {
+    .skeleton-profile-header {
+      .skeleton-avatar-large {
+        width: 120px;
+        height: 120px;
+      }
+
+      .skeleton-name {
+        width: 180px;
+        height: 28px;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .skeleton-incident {
+    .skeleton-severity-options {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

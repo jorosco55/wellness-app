@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
   IonHeader,
@@ -18,10 +18,8 @@ import {
   IonLabel,
   IonChip,
   IonButtons,
-  IonBackButton,
   IonSegment,
   IonSegmentButton,
-  IonInput,
   IonTextarea,
   IonSelect,
   IonSelectOption,
@@ -43,6 +41,7 @@ import {
   alertCircleOutline,
   chatbubbleOutline,
   closeOutline,
+  informationCircleOutline,
 } from 'ionicons/icons';
 
 type IncidentType =
@@ -86,6 +85,7 @@ interface IncidentForm {
   imports: [
     CommonModule,
     FormsModule,
+    ReactiveFormsModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -101,10 +101,8 @@ interface IncidentForm {
     IonLabel,
     IonChip,
     IonButtons,
-    IonBackButton,
     IonSegment,
     IonSegmentButton,
-    IonInput,
     IonTextarea,
     IonSelect,
     IonSelectOption,
@@ -121,6 +119,14 @@ export class IncidentLogPage implements OnInit {
   selectedSegment: 'new' | 'history' = 'new';
   isDatePickerOpen = false;
   isTimePickerOpen = false;
+
+  // Form validation state tracking
+  formSubmitAttempted = false;
+  fieldsTouched: { [key: string]: boolean } = {
+    type: false,
+    severity: false,
+    description: false,
+  };
 
   incidentTypes: { value: IncidentType; label: string }[] = [
     { value: 'fatality', label: 'Fatality' },
@@ -201,16 +207,101 @@ export class IncidentLogPage implements OnInit {
       alertCircleOutline,
       chatbubbleOutline,
       closeOutline,
+      informationCircleOutline,
     });
   }
 
   ngOnInit(): void {}
 
+  // Field touch handler
+  markFieldTouched(fieldName: string): void {
+    this.fieldsTouched[fieldName] = true;
+  }
+
+  // Check if field has error (touched + invalid)
+  hasFieldError(fieldName: string): boolean {
+    if (!this.fieldsTouched[fieldName] && !this.formSubmitAttempted) {
+      return false;
+    }
+
+    switch (fieldName) {
+      case 'type':
+        return !this.form.type;
+      case 'severity':
+        return !this.form.severity;
+      case 'description':
+        return !this.form.description || this.form.description.trim().length < 10;
+      default:
+        return false;
+    }
+  }
+
+  // Get error message for field
+  getFieldErrorMessage(fieldName: string): string {
+    switch (fieldName) {
+      case 'type':
+        return 'Please select an incident type';
+      case 'severity':
+        return 'Please select a personal impact level';
+      case 'description':
+        if (!this.form.description || this.form.description.trim().length === 0) {
+          return 'Please provide a brief description of the incident';
+        }
+        if (this.form.description.trim().length < 10) {
+          return 'Description must be at least 10 characters';
+        }
+        return '';
+      default:
+        return '';
+    }
+  }
+
+  // Check if field is valid
+  isFieldValid(fieldName: string): boolean {
+    if (!this.fieldsTouched[fieldName]) {
+      return false;
+    }
+
+    switch (fieldName) {
+      case 'type':
+        return !!this.form.type;
+      case 'severity':
+        return !!this.form.severity;
+      case 'description':
+        return this.form.description.trim().length >= 10;
+      default:
+        return false;
+    }
+  }
+
+  // Get validation errors for form banner
+  getFormErrors(): string[] {
+    const errors: string[] = [];
+
+    if (!this.form.type) {
+      errors.push('Incident type is required');
+    }
+    if (!this.form.severity) {
+      errors.push('Personal impact level is required');
+    }
+    if (!this.form.description || this.form.description.trim().length < 10) {
+      errors.push('A brief description (at least 10 characters) is required');
+    }
+
+    return errors;
+  }
+
+  // Show form error banner
+  get showFormErrorBanner(): boolean {
+    return this.formSubmitAttempted && !this.isFormValid;
+  }
+
   get isFormValid(): boolean {
     return !!(
       this.form.type &&
       this.form.severity &&
-      this.form.description.trim()
+      this.form.description.trim() &&
+      this.form.description.trim().length >= 10
     );
   }
 
@@ -305,7 +396,17 @@ export class IncidentLogPage implements OnInit {
   }
 
   onSubmit(): void {
-    if (!this.isFormValid) return;
+    this.formSubmitAttempted = true;
+
+    // Mark all required fields as touched
+    this.fieldsTouched['type'] = true;
+    this.fieldsTouched['severity'] = true;
+    this.fieldsTouched['description'] = true;
+
+    if (!this.isFormValid) {
+      // Scroll to error banner or first error field
+      return;
+    }
 
     const newIncident: Incident = {
       id: Date.now().toString(),
@@ -340,6 +441,14 @@ export class IncidentLogPage implements OnInit {
       description: '',
       currentFeeling: '',
       requestFollowUp: false,
+    };
+
+    // Reset validation state
+    this.formSubmitAttempted = false;
+    this.fieldsTouched = {
+      type: false,
+      severity: false,
+      description: false,
     };
   }
 

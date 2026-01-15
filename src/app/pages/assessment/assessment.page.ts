@@ -11,15 +11,11 @@ import {
   IonCardTitle,
   IonCardSubtitle,
   IonCardContent,
-  IonButton,
   IonIcon,
   IonList,
   IonItem,
   IonLabel,
   IonChip,
-  IonBadge,
-  IonButtons,
-  IonBackButton,
   IonSegment,
   IonSegmentButton,
 } from '@ionic/angular/standalone';
@@ -34,6 +30,7 @@ import {
   trendingUpOutline,
   documentTextOutline,
 } from 'ionicons/icons';
+import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
 
 interface Assessment {
   id: string;
@@ -71,22 +68,20 @@ interface AssessmentHistory {
     IonCardTitle,
     IonCardSubtitle,
     IonCardContent,
-    IonButton,
     IonIcon,
     IonList,
     IonItem,
     IonLabel,
     IonChip,
-    IonBadge,
-    IonButtons,
-    IonBackButton,
     IonSegment,
     IonSegmentButton,
+    SkeletonComponent,
   ],
   templateUrl: './assessment.page.html',
   styleUrl: './assessment.page.scss',
 })
 export class AssessmentPage implements OnInit {
+  isLoading = true;
   selectedSegment: 'available' | 'history' = 'available';
 
   assessments: Assessment[] = [
@@ -201,7 +196,16 @@ export class AssessmentPage implements OnInit {
     });
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.loadAssessments();
+  }
+
+  private loadAssessments(): void {
+    this.isLoading = true;
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 1200);
+  }
 
   get availableAssessments(): Assessment[] {
     return this.assessments.filter((a) => a.status !== 'completed');
@@ -284,6 +288,25 @@ export class AssessmentPage implements OnInit {
       default:
         return 'medium';
     }
+  }
+
+  getActionLabel(status: Assessment['status']): string {
+    switch (status) {
+      case 'available':
+        return 'Start';
+      case 'in_progress':
+        return 'Continue';
+      case 'completed':
+        return 'Retake';
+      case 'overdue':
+        return 'Start Now';
+      default:
+        return 'Open';
+    }
+  }
+
+  onAssessmentAction(assessment: Assessment): void {
+    this.router.navigate(['/assessment', assessment.id]);
   }
 
   onStartAssessment(assessment: Assessment): void {

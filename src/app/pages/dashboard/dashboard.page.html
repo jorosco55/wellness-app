@@ -1,13 +1,17 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-title>Wellness</ion-title>
-    <ion-button fill="clear" slot="end" (click)="onViewProfile()">
-      <ion-icon name="person-circle-outline" size="large"></ion-icon>
+    <ion-button fill="clear" slot="end" (click)="onViewProfile()" aria-label="View profile">
+      <ion-icon name="person-circle-outline" size="large" aria-hidden="true"></ion-icon>
     </ion-button>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <!-- Skeleton Loading State -->
+  @if (isLoading) {
+    <app-skeleton type="dashboard"></app-skeleton>
+  } @else {
   <!-- Welcome Section -->
   <div class="welcome-section">
     <h1 class="welcome-title">Welcome back, {{ userName }}</h1>
@@ -24,19 +28,23 @@
             <ion-card-title class="section-header">Wellness Score</ion-card-title>
           </ion-card-header>
           <ion-card-content>
-            <div class="score-display">
+            <div class="score-display" role="status" aria-label="Wellness score {{ wellnessScore }} out of {{ wellnessMaxScore }}">
               <span class="wellness-score" [class]="'score-' + getScoreColor()">
                 {{ wellnessScore }}
               </span>
-              <span class="score-max">/{{ wellnessMaxScore }}</span>
+              <span class="score-max" aria-hidden="true">/{{ wellnessMaxScore }}</span>
             </div>
             <ion-progress-bar
               [value]="getScoreProgress()"
-              [color]="getScoreColor()">
+              [color]="getScoreColor()"
+              aria-label="Wellness progress"
+              [attr.aria-valuenow]="wellnessScore"
+              [attr.aria-valuemin]="0"
+              [attr.aria-valuemax]="wellnessMaxScore">
             </ion-progress-bar>
-            <ion-button fill="clear" size="small" class="view-more-btn">
+            <ion-button fill="clear" size="small" class="view-more-btn" aria-label="View wellness score details">
               View Details
-              <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+              <ion-icon name="chevron-forward-outline" slot="end" aria-hidden="true"></ion-icon>
             </ion-button>
           </ion-card-content>
         </ion-card>
@@ -50,18 +58,19 @@
           </ion-card-header>
           <ion-card-content>
             @if (alerts.length === 0) {
-              <div class="no-alerts">
-                <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+              <div class="no-alerts" role="status" aria-label="No new alerts">
+                <ion-icon name="checkmark-circle-outline" color="success" aria-hidden="true"></ion-icon>
                 <p>All caught up!</p>
               </div>
             } @else {
-              <ion-list lines="none" class="alerts-list">
+              <ion-list lines="none" class="alerts-list" role="list" aria-label="Recent alerts list">
                 @for (alert of alerts; track alert.id) {
-                  <ion-item class="alert-item">
+                  <ion-item class="alert-item" role="listitem">
                     <ion-icon
                       [name]="alert.icon"
                       [color]="getAlertColor(alert.type)"
-                      slot="start">
+                      slot="start"
+                      aria-hidden="true">
                     </ion-icon>
                     <ion-label>{{ alert.message }}</ion-label>
                   </ion-item>
@@ -81,15 +90,16 @@
     </ion-card-header>
     <ion-card-content>
       <ion-grid class="ion-no-padding">
-        <ion-row>
+        <ion-row role="group" aria-label="Quick action buttons">
           <ion-col size="6" size-md="3">
             <ion-button
               expand="block"
               fill="outline"
               class="action-btn"
-              (click)="onQuickAction('check-in')">
+              (click)="onQuickAction('check-in')"
+              aria-label="Start self check-in">
               <div class="action-content">
-                <ion-icon name="heart-outline"></ion-icon>
+                <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
                 <span>Self Check-in</span>
               </div>
             </ion-button>
@@ -99,9 +109,10 @@
               expand="block"
               fill="outline"
               class="action-btn"
-              (click)="onQuickAction('incident')">
+              (click)="onQuickAction('incident')"
+              aria-label="Log a new incident">
               <div class="action-content">
-                <ion-icon name="document-text-outline"></ion-icon>
+                <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
                 <span>Log Incident</span>
               </div>
             </ion-button>
@@ -111,9 +122,10 @@
               expand="block"
               fill="outline"
               class="action-btn"
-              (click)="onQuickAction('resources')">
+              (click)="onQuickAction('resources')"
+              aria-label="View wellness resources">
               <div class="action-content">
-                <ion-icon name="chatbubble-outline"></ion-icon>
+                <ion-icon name="chatbubble-outline" aria-hidden="true"></ion-icon>
                 <span>Resources</span>
               </div>
             </ion-button>
@@ -123,9 +135,10 @@
               expand="block"
               fill="outline"
               class="action-btn"
-              (click)="onQuickAction('peer-support')">
+              (click)="onQuickAction('peer-support')"
+              aria-label="Connect with peer support">
               <div class="action-content">
-                <ion-icon name="people-outline"></ion-icon>
+                <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
                 <span>Peer Support</span>
               </div>
             </ion-button>
@@ -157,5 +170,5 @@
       </ion-list>
     </ion-card-content>
   </ion-card>
-
+  }
 </ion-content>

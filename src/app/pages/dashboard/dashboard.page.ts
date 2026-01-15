@@ -34,6 +34,7 @@ import {
   warningOutline,
   notificationsOutline,
 } from 'ionicons/icons';
+import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
 
 interface Alert {
   id: number;
@@ -72,11 +73,13 @@ interface UpcomingItem {
     IonLabel,
     IonChip,
     IonProgressBar,
+    SkeletonComponent,
   ],
   templateUrl: './dashboard.page.html',
   styleUrl: './dashboard.page.scss',
 })
 export class DashboardPage implements OnInit {
+  isLoading = true;
   userName = 'Jason';
   wellnessScore = 78;
   wellnessMaxScore = 100;
@@ -132,7 +135,18 @@ export class DashboardPage implements OnInit {
     });
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // Simulate loading data from API
+    this.loadDashboardData();
+  }
+
+  private loadDashboardData(): void {
+    this.isLoading = true;
+    // Simulate API call delay
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 1500);
+  }
 
   getScoreColor(): string {
     if (this.wellnessScore >= 80) return 'success';
